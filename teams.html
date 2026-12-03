@@ -11,17 +11,20 @@
         body { background: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
         a { text-decoration: none; color: inherit; }
 
+        /* Navbar */
         .navbar { background: var(--primary); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
         .nav-links { display: flex; gap: 20px; }
         .nav-links a { font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
         .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
+        /* Layout */
         .container { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
         .section-header { text-align: center; margin-bottom: 40px; }
         .section-header h2 { font-size: 2rem; color: var(--primary); font-weight: 900; }
         .section-header p { color: #666; }
 
+        /* Teams & Course Grid */
         .course-section { margin-bottom: 50px; }
         .course-title { font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
         .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
@@ -37,6 +40,7 @@
         .role-leader { background: #FEF3C7; color: #92400E; }
         .role-member { background: #E0E7FF; color: #3730A3; }
 
+        /* Footer */
         footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; border-top: 5px solid var(--accent); margin-top: auto; }
         footer h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
         footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
@@ -46,8 +50,7 @@
 </head>
 <body>
     <nav class="navbar">
-        <!-- Hyperlink added here -->
-        <a href="https://afmjarif.github.io/MIU-CSE-Project-Show/" class="nav-brand">MIU CSE Project Show</a>
+        <div class="nav-brand">MIU CSE Project Show</div>
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="projects.html">Projects</a>
@@ -71,38 +74,48 @@
     </footer>
 
     <script>
+        // ⚠️ YOUR API URL
         const API_URL = "https://script.google.com/macros/s/AKfycbxGboS_5jdqadi1deVmLXdxLCoz_SU-Amb2hxvceiQtdR7ouKpzMai-uDBL8JXpUht0/exec";
-        async function fetchData() {
-            try {
-                const url = API_URL + "?action=getWebsiteData&_=" + new Date().getTime();
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
-                const text = await response.text();
-                const start = text.indexOf("{");
-                const end = text.lastIndexOf("}");
-                if (start === -1 || end === -1) throw new Error("Invalid data format received from API.");
-                const jsonText = text.substring(start, end + 1);
-                const data = JSON.parse(jsonText);
-                renderData(data);
-            } catch (error) {
-                document.getElementById('teams-container').innerHTML = `<p style='color:red; text-align:center;'>Error: ${error.message}</p>`;
-            }
+
+        function fetchData() {
+            const oldScript = document.getElementById('jsonp-data');
+            if (oldScript) oldScript.remove();
+
+            const script = document.createElement('script');
+            script.id = 'jsonp-data';
+            script.src = API_URL + "?action=getWebsiteData&callback=renderData&_=" + new Date().getTime();
+            script.onerror = function() { document.getElementById('teams-container').innerHTML = "<p style='color:red; text-align:center;'>Network Error: Failed to connect to API.</p>"; };
+            document.body.appendChild(script);
         }
+
         function renderData(data) {
             const container = document.getElementById('teams-container');
-            if (!data || !data.success || !data.courses) { container.innerHTML = "<p style='color:red; text-align:center;'>Error: Invalid data.</p>"; return; }
+            if (!data || !data.success || !data.courses) {
+                container.innerHTML = "<p style='color:red; text-align:center;'>Error: Invalid data received from API.</p>";
+                return;
+            }
+
             container.innerHTML = ''; 
-            if (data.courses.length === 0) { container.innerHTML = '<p style="text-align:center;">No teams found.</p>'; return; }
+
+            if (data.courses.length === 0) {
+                container.innerHTML = '<p style="text-align:center;">No teams found.</p>';
+                return;
+            }
+
             data.courses.forEach(course => {
                 let teamsHTML = '';
                 course.teams.forEach(team => {
                     let memberRows = '';
                     team.members.forEach(member => {
+                        // Filter out empty members
                         if (!member.name || member.name.toLowerCase() === "null" || member.name === "...") return;
+                        
                         const badge = member.isLeader ? '<span class="role-badge role-leader">Leader</span>' : '<span class="role-badge role-member">Member</span>';
                         memberRows += `<tr><td><div style="font-weight:700;">${member.name}</div><div style="font-size:0.8rem; color:#666;">ID: ${member.id}</div></td><td style="text-align:right;">${badge}</td></tr>`;
                     });
+                    
                     if (memberRows === '') return;
+
                     teamsHTML += `
                         <div class="team-card">
                             <div class="team-header"><h4>${team.teamName}</h4><div class="project-title">${team.projectTitle}</div></div>
@@ -112,7 +125,9 @@
                             </table>
                         </div>`;
                 });
+                
                 if (teamsHTML === '') return;
+
                 container.innerHTML += `
                     <div class="course-section">
                         <h3 class="course-title">${course.courseName}</h3>
@@ -120,6 +135,8 @@
                     </div>`;
             });
         }
+
+        // Start fetching
         document.addEventListener('DOMContentLoaded', fetchData);
     </script>
 </body>
