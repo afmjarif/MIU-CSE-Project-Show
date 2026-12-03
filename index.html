@@ -53,7 +53,7 @@
         .header-logos img {
             height: 60px;
             object-fit: contain;
-            background: white; /* Assuming logos might need a white background */
+            background: white;
             padding: 5px;
             border-radius: 8px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
@@ -132,7 +132,6 @@
             box-shadow: 0 15px 40px rgba(0,0,0,0.1);
         }
 
-        /* Project Header inside Card */
         .project-header {
             background: var(--navy);
             color: white;
@@ -155,7 +154,6 @@
             letter-spacing: 1px;
         }
 
-        /* Table inside Card */
         .participant-table {
             width: 100%;
             border-collapse: collapse;
@@ -186,7 +184,6 @@
             border-bottom: none;
         }
 
-        /* Role Badges */
         .role-badge {
             font-size: 11px;
             padding: 4px 8px;
@@ -250,10 +247,10 @@
     <!-- HEADER -->
     <header>
         <div class="header-logos">
-            <!-- ⚠️ REPLACE THESE WITH YOUR ACTUAL LOGO URLs -->
-            <img src="https://github.com/afmjarif/MIU-CSE-Project-Show/blob/main/assets/logo-3.png">
-            <img src="https://github.com/afmjarif/MIU-CSE-Project-Show/blob/main/assets/logo-2.png">
-            <img src="https://github.com/afmjarif/MIU-CSE-Project-Show/blob/main/assets/logo%20(1).png">
+            <!-- Fixed Raw URLs for GitHub Images -->
+            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-3.png" alt="Project Show Logo">
+            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU Logo">
+            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo%20(1).png" alt="MIU CSE Club Logo">
         </div>
         <h1>MIU CSE Project Show</h1>
         <p>Summer 2025</p>
@@ -279,46 +276,22 @@
          JAVASCRIPT LOGIC
          ========================================= -->
     <script>
-        // ⚠️ PASTE YOUR APPS SCRIPT WEB APP URL HERE (Same one used in verify.html)
-        const API_URL = "https://script.google.com/macros/s/AKfycbxhUOitwEODys-8gkvrmosiCYhYPfOgfDpjLekJHgHffGy7yYgUhJZrdWotmGmcN5edoQ/exec";
-
-        // Dummy data for testing the layout (Remove this when API is connected)
-        const dummyData = [
-            {
-                teamName: "Team Alpha",
-                projectTitle: "Smart Campus Navigation",
-                courseName: "System Analysis and Design Lab",
-                members: [
-                    { name: "Md. Tanzamul Azad", id: "0112230863", isLeader: true },
-                    { name: "Rahim Ahmed", id: "0112230864", isLeader: false }
-                ]
-            },
-            {
-                teamName: "Team Beta",
-                projectTitle: "AI-Based Attendance System",
-                courseName: "Artificial Intelligence Lab",
-                members: [
-                    { name: "Karim Ullah", id: "0112230865", isLeader: true },
-                    { name: "Sadia Islam", id: "0112230866", isLeader: false },
-                    { name: "Jamil Hossain", id: "0112230867", isLeader: false }
-                ]
-            }
-        ];
+        // ⚠️ Your Deployed API URL
+        const API_URL = "https://script.google.com/macros/s/AKfycbzaD1CBmgyxHZKhJ0IVpGARuLZaufaNABoRV8lMTMS8VikQKTj2E0u2-ro7BpHKfrcW3Q/exec";
 
         async function fetchTeams() {
             try {
-                // Uncomment the fetch block below when your API is ready
-                /*
+                // Fetch real data from Google Sheets
                 const response = await fetch(API_URL + "?action=getTeams");
                 const teamsData = await response.json();
-                */
-                
-                // Using dummy data for now
-                const teamsData = dummyData; 
 
                 renderTeams(teamsData);
             } catch (error) {
-                document.getElementById('teams-container').innerHTML = `<p style="color:red; text-align:center;">Error loading data: ${error.message}</p>`;
+                console.error("Fetch Error:", error);
+                document.getElementById('teams-container').innerHTML = `
+                    <p style="color:#EF4444; text-align:center; font-weight:bold; padding: 20px;">
+                        Error loading data from database. Please try again later.
+                    </p>`;
             }
         }
 
@@ -326,8 +299,8 @@
             const container = document.getElementById('teams-container');
             container.innerHTML = ''; // Clear loader
 
-            if (!teams || teams.length === 0) {
-                container.innerHTML = '<p style="text-align:center;">No teams found.</p>';
+            if (!teams || teams.length === 0 || teams.success === false) {
+                container.innerHTML = '<p style="text-align:center; font-weight:bold; color:#666;">No teams found in the database.</p>';
                 return;
             }
 
