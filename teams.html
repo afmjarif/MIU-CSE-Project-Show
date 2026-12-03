@@ -129,7 +129,7 @@
                 if (teamsHTML === '') return;
 
                 container.innerHTML += `
-                    <div class="course-section">
+                    <div class="course-section" id="${course.courseName.split(' ')[0].toLowerCase()}">
                         <h3 class="course-title">${course.courseName}</h3>
                         <div class="team-grid">${teamsHTML}</div>
                     </div>`;
