@@ -54,11 +54,10 @@ function renderData(data) {
         return;
     }
 
-    // Update Dashboard (Home page)
+    // Update Dashboard (Home page) - Removed Batches
     if (document.getElementById("total-teams")) {
         animateValue("total-teams", 0, data.stats.totalTeams, 1000);
         animateValue("total-projects", 0, data.stats.totalProjects, 1000);
-        animateValue("total-batches", 0, data.stats.totalBatches, 1000);
         animateValue("total-participants", 0, data.stats.totalParticipants, 1000);
     }
 
@@ -66,48 +65,56 @@ function renderData(data) {
     const teamsContainer = document.getElementById('teams-container');
     if (teamsContainer) {
         teamsContainer.innerHTML = ''; 
-        data.courses.forEach(course => {
-            let teamsHTML = '';
-            course.teams.forEach(team => {
-                let memberRows = '';
-                team.members.forEach(member => {
-                    const badge = member.isLeader ? '<span class="role-badge role-leader">Leader</span>' : '<span class="role-badge role-member">Member</span>';
-                    memberRows += `<tr><td><div style="font-weight:700;">${member.name}</div><div style="font-size:0.8rem; color:#666;">ID: ${member.id}</div></td><td style="text-align:right;">${badge}</td></tr>`;
+        if (data.courses.length === 0) {
+            teamsContainer.innerHTML = '<p style="text-align:center;">No teams found.</p>';
+        } else {
+            data.courses.forEach(course => {
+                let teamsHTML = '';
+                course.teams.forEach(team => {
+                    let memberRows = '';
+                    team.members.forEach(member => {
+                        const badge = member.isLeader ? '<span class="role-badge role-leader">Leader</span>' : '<span class="role-badge role-member">Member</span>';
+                        memberRows += `<tr><td><div style="font-weight:700;">${member.name}</div><div style="font-size:0.8rem; color:#666;">ID: ${member.id}</div></td><td style="text-align:right;">${badge}</td></tr>`;
+                    });
+                    teamsHTML += `
+                        <div class="team-card">
+                            <div class="team-header"><h4>${team.teamName}</h4><div class="project-title">${team.projectTitle}</div></div>
+                            <table class="participant-table">
+                                <thead><tr><th>Participant Name</th><th style="text-align:right;">Role</th></tr></thead>
+                                <tbody>${memberRows}</tbody>
+                            </table>
+                        </div>`;
                 });
-                teamsHTML += `
-                    <div class="team-card">
-                        <div class="team-header"><h4>${team.teamName}</h4><div class="project-title">${team.projectTitle}</div></div>
-                        <table class="participant-table">
-                            <thead><tr><th>Participant Name</th><th style="text-align:right;">Role</th></tr></thead>
-                            <tbody>${memberRows}</tbody>
-                        </table>
+                teamsContainer.innerHTML += `
+                    <div class="course-section">
+                        <h3 class="course-title">${course.courseName}</h3>
+                        <div class="team-grid">${teamsHTML}</div>
                     </div>`;
             });
-            teamsContainer.innerHTML += `
-                <div class="course-section">
-                    <h3 class="course-title">${course.courseName}</h3>
-                    <div class="team-grid">${teamsHTML}</div>
-                </div>`;
-        });
+        }
     }
 
     // Render Projects (Projects Page)
     const projectsContainer = document.getElementById('projects-container');
     if (projectsContainer) {
         projectsContainer.innerHTML = '';
-        data.courses.forEach(course => {
-            course.teams.forEach(team => {
-                projectsContainer.innerHTML += `
-                    <div class="project-card">
-                        <div class="project-image">No Image Yet</div>
-                        <div class="project-info">
-                            <div class="team-name">${team.teamName}</div>
-                            <h3>${team.projectTitle}</h3>
-                            <div class="course-name">${course.courseName}</div>
-                        </div>
-                    </div>`;
+        if (data.courses.length === 0) {
+            projectsContainer.innerHTML = '<p style="text-align:center; width:100%;">No projects found.</p>';
+        } else {
+            data.courses.forEach(course => {
+                course.teams.forEach(team => {
+                    projectsContainer.innerHTML += `
+                        <div class="project-card">
+                            <div class="project-image">No Image Yet</div>
+                            <div class="project-info">
+                                <div class="team-name">${team.teamName}</div>
+                                <h3>${team.projectTitle}</h3>
+                                <div class="course-name">${course.courseName}</div>
+                            </div>
+                        </div>`;
+                });
             });
-        });
+        }
     }
 }
 
