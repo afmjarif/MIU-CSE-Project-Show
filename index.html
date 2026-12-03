@@ -6,12 +6,20 @@
     <title>MIU CSE Project Show - Home</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    
+    <!-- FLIP CLOCK LIBRARY -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flipdown@0.3.2/dist/flipdown.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flipdown@0.3.2/dist/flipdown.min.js"></script>
+
     <style>
-        /* Custom styles specifically for this page's new layout */
+        /* --- HERO & LOGOS --- */
         .hero {
             position: relative;
-            padding-top: 120px; /* Space for absolute logos */
+            padding-top: 100px;
+            padding-bottom: 60px;
         }
+        
+        /* Project Show Logo - Top Left */
         .hero-logo-left {
             position: absolute;
             top: 20px;
@@ -19,23 +27,64 @@
             height: 80px;
             object-fit: contain;
         }
-        .hero-logo-right {
+
+        /* MIU and Club Logos - Top Right with White Background */
+        .hero-logo-right-group {
             position: absolute;
             top: 20px;
             right: 20px;
-            height: 80px;
+            display: flex;
+            gap: 15px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hero-logo-right-group img {
+            height: 60px;
             object-fit: contain;
         }
+
+        /* --- FLIP CLOCK OVERRIDES --- */
         .event-date-text {
             font-size: 1.2rem;
             color: #fff;
             margin-top: 15px;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
             font-weight: 600;
+            text-transform: uppercase;
         }
 
-        /* Teacher Grid - 3 per row */
+        /* FlipDown Container */
+        .flipdown {
+            margin: 20px auto 40px auto;
+            width: auto;
+            height: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Customizing the FlipDown Theme to match your Green/Gold */
+        .flipdown.flipdown__theme-dark .rotor-group-heading {
+            color: var(--accent); /* Gold */
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .flipdown.flipdown__theme-dark .rotor-group {
+            margin-right: 10px;
+        }
+        
+        /* Make the flip cards slightly larger */
+        .flipdown .rotor {
+            width: 60px;
+            height: 80px;
+            font-size: 3rem;
+        }
+
+        /* --- TEACHER & HALL OF FAME STYLES --- */
         .teacher-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -43,68 +92,39 @@
             max-width: 1100px;
             margin: 0 auto 50px auto;
         }
-        .teacher-card {
-            padding: 30px 20px;
-        }
+        .teacher-card { padding: 30px 20px; }
         .teacher-card img {
-            width: 150px; /* Increased image size */
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--accent);
-            margin-bottom: 20px;
+            width: 150px; height: 150px; border-radius: 50%;
+            object-fit: cover; border: 4px solid var(--accent); margin-bottom: 20px;
         }
         .teacher-card h3 { font-size: 1.3rem; }
         .teacher-card .deg { font-size: 0.95rem; margin-bottom: 5px; }
-        .teacher-card .course { font-size: 1rem; }
-
-        /* Course List Links */
+        
         .course-list-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 800px;
-            margin: 0 auto;
+            display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto;
         }
         .course-link-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            transition: 0.3s;
-            text-decoration: none;
-            color: var(--text);
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px 25px; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s; text-decoration: none; color: var(--text);
         }
         .course-link-card:hover {
-            border-color: var(--accent);
-            transform: translateX(10px);
-            box-shadow: 0 8px 20px rgba(212,175,55,0.15);
+            border-color: var(--accent); transform: translateX(10px); box-shadow: 0 8px 20px rgba(212,175,55,0.15);
         }
-        .course-link-card h4 {
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin: 0;
-        }
-        .course-link-card .arrow {
-            color: var(--accent);
-            font-size: 1.5rem;
-            font-weight: 900;
-        }
+        .course-link-card h4 { color: var(--primary); font-size: 1.2rem; margin: 0; }
+        .course-link-card .arrow { color: var(--accent); font-size: 1.5rem; font-weight: 900; }
 
-        /* Responsive fixes */
-        @media (max-width: 992px) {
-            .teacher-grid { grid-template-columns: repeat(2, 1fr); }
-        }
+        /* Responsive */
+        @media (max-width: 992px) { .teacher-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
-            .hero { padding-top: 100px; }
-            .hero-logo-left, .hero-logo-right { height: 50px; top: 10px; }
-            .hero-logo-left { left: 10px; }
-            .hero-logo-right { right: 10px; }
+            .hero { padding-top: 140px; }
+            .hero-logo-left { height: 50px; top: 20px; left: 15px; }
+            .hero-logo-right-group { right: 15px; padding: 5px 10px; gap: 10px; }
+            .hero-logo-right-group img { height: 40px; }
             .teacher-grid { grid-template-columns: 1fr; }
+            
+            /* Make flipdown smaller on mobile */
+            .flipdown .rotor { width: 40px; height: 55px; font-size: 2rem; }
         }
     </style>
 </head>
@@ -122,20 +142,22 @@
 
     <!-- HERO SECTION -->
     <div class="hero">
-        <!-- Logos placed in corners -->
+        <!-- Project Show Logo (Left) -->
         <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-3.png" alt="Project Show Logo" class="hero-logo-left">
-        <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU Logo" class="hero-logo-right">
+        
+        <!-- MIU & Club Logos (Right with background) -->
+        <div class="hero-logo-right-group">
+            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU Logo">
+            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/club-logo.png" alt="Club Logo">
+        </div>
 
         <h1>MIU CSE PROJECT SHOW</h1>
         <p class="subtitle">Fall 2026</p>
-        <div class="event-date-text">📅 8 December 2026</div>
         
-        <div id="countdown" style="display:flex; justify-content:center; gap:15px; margin-top:20px;">
-            <div class="countdown-box" style="background:rgba(0,0,0,0.3); padding:10px 15px; border-radius:10px;"><h3 id="days" style="color:#D4AF37; font-size:2rem; margin:0;">00</h3><p style="font-size:0.7rem; margin:0;">DAYS</p></div>
-            <div class="countdown-box" style="background:rgba(0,0,0,0.3); padding:10px 15px; border-radius:10px;"><h3 id="hours" style="color:#D4AF37; font-size:2rem; margin:0;">00</h3><p style="font-size:0.7rem; margin:0;">HRS</p></div>
-            <div class="countdown-box" style="background:rgba(0,0,0,0.3); padding:10px 15px; border-radius:10px;"><h3 id="minutes" style="color:#D4AF37; font-size:2rem; margin:0;">00</h3><p style="font-size:0.7rem; margin:0;">MIN</p></div>
-            <div class="countdown-box" style="background:rgba(0,0,0,0.3); padding:10px 15px; border-radius:10px;"><h3 id="seconds" style="color:#D4AF37; font-size:2rem; margin:0;">00</h3><p style="font-size:0.7rem; margin:0;">SEC</p></div>
-        </div>
+        <div class="event-date-text">Event Date: 8 December 2026</div>
+        
+        <!-- THE FLIP CLOCK CONTAINER -->
+        <div id="flipdown" class="flipdown"></div>
     </div>
 
     <div class="dashboard">
@@ -148,47 +170,36 @@
         <!-- Teachers -->
         <div class="section-header"><h2>Course Teachers</h2><p>The mentors guiding our students</p></div>
         <div class="teacher-grid">
-            <!-- Teacher 1 -->
             <div class="teacher-card">
                 <img src="assets/teachers/mijanur-rahman.jpg" alt="Dr. Mijanur Rahman">
                 <h3>Dr. Mijanur Rahman</h3>
                 <div class="deg">Professor & Head of the Dept of CSE</div>
                 <div class="course">Digital Logic Design</div>
             </div>
-            
-            <!-- Teacher 2 -->
             <div class="teacher-card">
                 <img src="assets/teachers/sohaib-abdullah.jpg" alt="Sohaib Abdullah">
                 <h3>Sohaib Abdullah</h3>
                 <div class="deg">Assistant Professor & Coordinator</div>
                 <div class="course">Internet and Web Programming</div>
             </div>
-
-            <!-- Teacher 3 -->
             <div class="teacher-card">
                 <img src="assets/teachers/noor-easrib-tiba.jpg" alt="Noor Easrib Tiba">
                 <h3>Noor Easrib Tiba</h3>
                 <div class="deg">Lecturer</div>
                 <div class="course">Object-Oriented Programming</div>
             </div>
-
-            <!-- Teacher 4 -->
             <div class="teacher-card">
                 <img src="assets/teachers/ahsan-farabi.jpg" alt="Ahsan Farabi">
                 <h3>Ahsan Farabi</h3>
                 <div class="deg">Lecturer</div>
                 <div class="course">Systems Analysis and Design<br>Natural Language Processing</div>
             </div>
-
-            <!-- Teacher 5 -->
             <div class="teacher-card">
                 <img src="assets/teachers/iqbal-mahmood-sajid.jpg" alt="Iqbal Mahmood Sajid">
                 <h3>Iqbal Mahmood Sajid</h3>
                 <div class="deg">Lecturer</div>
                 <div class="course">Microprocessors, Microcontrollers and Embedded Systems</div>
             </div>
-
-            <!-- Teacher 6 -->
             <div class="teacher-card">
                 <img src="assets/teachers/atfan-bin-nur.jpg" alt="Atfan Bin Nur">
                 <h3>Atfan Bin Nur</h3>
@@ -197,14 +208,12 @@
             </div>
         </div>
 
-        <!-- Hall of Fame (Per Course) -->
+        <!-- Hall of Fame -->
         <div class="section-header" style="margin-top:50px;"><h2>🏆 Hall of Fame</h2><p>Celebrating the champions of each course</p></div>
         
         <div class="hall-of-fame-container">
-            
-            <!-- Course 1: OOP -->
             <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Object-Oriented Programming</h3>
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Natural Language Processing</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -219,7 +228,70 @@
                 </div>
             </div>
 
-            <!-- Course 2: DLD -->
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Microprocessors, Microcontrollers and Embedded System</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Internet and Web Programming</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Systems Analysis and Design</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Database Management Systems</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
+            </div>
+
             <div class="course-result-section" style="margin-bottom: 40px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Digital Logic Design</h3>
                 <div class="result-grid">
@@ -236,15 +308,28 @@
                 </div>
             </div>
 
-            <!-- You can copy/paste the block above for other courses -->
-            
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Object-Oriented Programming</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Add other courses here as needed -->
         </div>
 
-        <!-- Course Links Section (Replacing Team Cards) -->
+        <!-- Course Links Section -->
         <div class="section-header" style="margin-top:50px;"><h2>Participating Courses</h2><p>Click on a course to view the participating teams</p></div>
         
         <div class="course-list-container">
-            <!-- These links will take the user to teams.html -->
             <a href="teams.html#oop" class="course-link-card">
                 <h4>Object-Oriented Programming</h4>
                 <span class="arrow">→</span>
@@ -283,9 +368,22 @@
     </footer>
     
     <script src="script.js"></script>
+    
+    <!-- Initialize the Flip Down Clock -->
     <script>
-        // Update the countdown date specifically for this page
-        const eventDate = new Date(2026, 11, 8, 10, 0, 0).getTime(); // December 8, 2026
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set the date we're counting down to
+            // Format: new Date(Year, Month (0-11), Day, Hour, Minute, Second)
+            // Note: Month is 0-indexed, so 11 = December
+            var countDownDate = new Date(2026, 11, 8, 10, 0, 0).getTime();
+            
+            // Initialize FlipDown
+            // The second argument 'flipdown' is the ID of the div container
+            var flipdown = new FlipDown(countDownDate / 1000, 'flipdown', {
+                theme: 'dark',
+                headings: ['Days', 'Hours', 'Minutes', 'Seconds']
+            }).start();
+        });
     </script>
 </body>
 </html>
