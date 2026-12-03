@@ -11,7 +11,7 @@ function startCountdown() {
     const countdownEl = document.getElementById("countdown");
     if (!countdownEl) return;
 
-    const eventDate = new Date(2026, 9, 31, 10, 0, 0).getTime(); // Oct 31, 2026
+    const eventDate = new Date(2026, 11, 8, 10, 0, 0).getTime(); // Dec 8, 2026
 
     setInterval(() => {
         const now = new Date().getTime();
