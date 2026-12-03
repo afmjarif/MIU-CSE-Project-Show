@@ -3,149 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIU CSE Project Show - Summer 2025</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <title>MIU CSE Project Show - Fall 2026</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --navy: #143150; 
-            --gold: #F2B11B; 
-            --bg-color: #F4F7F9; 
-            --card-bg: #FFFFFF; 
-            --text-main: #333333; 
-            --text-muted: #666666; 
-            --border-color: #E2E8F0; 
+        :root {
+            --primary: #0B3B24; /* Changed to Green to match Cert */
+            --accent: #D4AF37;  /* Changed to Gold to match Cert */
+            --bg: #F5F7FA;
+            --text: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --gold: #D4AF37;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; flex-grow: 1; width: 100%; }
-        header { background-color: var(--navy); color: white; padding: 40px 20px; text-align: center; border-bottom: 5px solid var(--gold); }
-        .header-logos { display: flex; justify-content: center; align-items: center; gap: 30px; margin-bottom: 20px; }
-        .header-logos img { height: 60px; object-fit: contain; background: white; padding: 5px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        header h1 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--gold); margin-bottom: 10px; letter-spacing: 1px; }
-        header p { font-size: 18px; color: #B0C4DE; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; }
-        .section-title { text-align: center; font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 40px; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
-        .section-title::after { content: ''; display: block; width: 60%; height: 3px; background: var(--gold); margin: 10px auto 0 auto; border-radius: 2px; }
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
-        .team-card { background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden; transition: transform 0.3s; border: 1px solid var(--border-color); display: flex; flex-direction: column; }
-        .team-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
-        .project-header { background: var(--navy); color: white; padding: 20px; border-bottom: 4px solid var(--gold); }
-        .project-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
-        .course-name { font-size: 13px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0B3B24 0%, #1A5E3C 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 10px; letter-spacing: -1px; text-transform: uppercase; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        /* Dashboard */
+        .dashboard {
+            display: flex; justify-content: center; gap: 40px;
+            padding: 40px 20px; background: var(--card-bg); 
+            margin-top: -40px; border-radius: 20px; max-width: 900px;
+            margin-left: auto; margin-right: auto;
+            box-shadow: 0 15px 35px rgba(11,59,36,0.1);
+            position: relative; z-index: 10;
+        }
+        .stat-box { text-align: center; flex: 1; }
+        .stat-box h2 { color: var(--primary); font-size: 3rem; margin-bottom: 5px; font-weight: 900; }
+        .stat-box p { color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* Sections */
+        .section { padding: 70px 20px; max-width: 1200px; margin: auto; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.2rem; color: var(--primary); font-weight: 900; margin-bottom: 10px; }
+        .section-header p { color: #666; font-size: 1.1rem; }
+        
+        /* Team Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+        .card {
+            background: var(--card-bg); border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s; border: 1px solid #E2E8F0;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        
+        .project-header {
+            background: var(--primary); color: white; padding: 20px;
+            border-bottom: 4px solid var(--gold);
+        }
+        .project-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 5px; line-height: 1.3; }
+        .course-name { font-size: 0.85rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        
         .participant-table { width: 100%; border-collapse: collapse; flex-grow: 1; }
-        .participant-table th { background: #F8FAFC; color: var(--text-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 12px 20px; text-align: left; border-bottom: 2px solid var(--border-color); }
-        .participant-table td { padding: 15px 20px; border-bottom: 1px solid var(--border-color); font-size: 15px; font-weight: 500; color: var(--text-main); }
+        .participant-table th { background: #F8FAFC; color: #666; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 12px 20px; text-align: left; border-bottom: 2px solid #E2E8F0; }
+        .participant-table td { padding: 15px 20px; border-bottom: 1px solid #E2E8F0; font-size: 0.9rem; font-weight: 500; }
         .participant-table tr:last-child td { border-bottom: none; }
-        .role-badge { font-size: 11px; padding: 4px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .role-badge { font-size: 0.7rem; padding: 4px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
         .role-leader { background: #FEF3C7; color: #92400E; }
         .role-member { background: #E0E7FF; color: #3730A3; }
-        footer { background: var(--navy); color: white; text-align: center; padding: 30px 20px; margin-top: auto; border-top: 5px solid var(--gold); }
-        footer p { font-size: 14px; color: #B0C4DE; }
-        footer strong { color: var(--gold); }
-        .loader { text-align: center; font-size: 18px; color: var(--navy); font-weight: 600; padding: 50px; }
-        .error-msg { color: #EF4444; text-align: center; font-weight: bold; padding: 20px; }
-        @media (max-width: 600px) { header h1 { font-size: 32px; } .header-logos img { height: 45px; } .team-grid { grid-template-columns: 1fr; } }
+
+        /* Footer */
+        footer { text-align: center; padding: 50px 20px; background: var(--primary); color: white; margin-top: 50px; }
+        footer h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
+        footer p { opacity: 0.8; margin-bottom: 5px; }
+        footer a { color: var(--accent); text-decoration: none; font-weight: bold; }
+        footer a:hover { text-decoration: underline; }
+
+        /* Loader */
+        .loader-text { text-align: center; font-size: 1.2rem; color: var(--primary); font-weight: 700; padding: 50px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .dashboard { flex-direction: column; gap: 20px; margin: -30px 20px 0; }
+            .grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <div class="header-logos">
-            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-3.png" alt="Project Show Logo">
-            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU Logo">
-            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo%20(1).png" alt="MIU CSE Club Logo">
-        </div>
-        <h1>MIU CSE Project Show</h1>
-        <p>Summer 2025</p>
-    </header>
 
-    <div class="container">
-        <div class="section-title">Participating Teams & Projects</div>
-        <div class="team-grid" id="teams-container">
-            <div class="loader">Loading Teams Data...</div>
+    <!-- Hero -->
+    <div class="hero">
+        <h1>MIU CSE PROJECT SHOW <span>FALL 2026</span></h1>
+        <p>Showcasing Innovation, Technical Mastery, and Creative Brilliance</p>
+        <p style="font-size: 1rem; margin-bottom: 30px;">📍 Manarat International University</p>
+    </div>
+
+    <!-- Live Dashboard -->
+    <div class="dashboard">
+        <div class="stat-box">
+            <h2 id="total-teams">0</h2>
+            <p>Total Teams</p>
+        </div>
+        <div class="stat-box">
+            <h2 id="total-projects">0</h2>
+            <p>Projects</p>
+        </div>
+        <div class="stat-box">
+            <h2 id="total-participants">0</h2>
+            <p>Participants</p>
         </div>
     </div>
 
+    <!-- Teams Section -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Participating Teams & Projects</h2>
+            <p>Explore the innovative projects built by our students</p>
+        </div>
+        <div class="grid" id="teams-container">
+            <div class="loader-text">Loading Teams Data...</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
     <footer>
-        <p>Organized by <strong>Department of CSE, Manarat International University</strong> & <strong>MIU CSE Club</strong></p>
-        <p style="margin-top: 10px; font-size: 12px; opacity: 0.7;">&copy; 2025 MIU CSE Club. All rights reserved.</p>
+        <h3>MIU CSE CLUB</h3>
+        <p>Creating Tech Leaders of Tomorrow</p>
+        <p style="margin-top: 15px;">© 2026 MIU CSE Club. All rights reserved.</p>
+        <p>Contact: cse_club@manarat.ac.bd</p>
+        <p style="margin-top: 20px; font-size: 0.9rem;">
+            Developed with 💙 by <a href="https://github.com/afmjarif" target="_blank">AFM Jarif</a>
+        </p>
     </footer>
 
+    <!-- Apps Script for Live Data -->
     <script>
-        // ⚠️ PASTE YOUR PUBLISHED CSV URL HERE
-        const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4H2qIHzwE2tYyuUJjw-3pa6JZ7C";
+        // ⚠️ PASTE YOUR NEW DEPLOYED WEB APP URL HERE
+        const API_URL = "https://script.google.com/macros/s/AKfycbxGboS_5jdqadi1deVmLXdxLCoz_SU-Amb2hxvceiQtdR7ouKpzMai-uDBL8JXpUht0/exec";
 
-        async function fetchTeams() {
-            try {
-                const response = await fetch(CSV_URL);
-                const csvText = await response.text();
-                
-                // Parse CSV to JSON
-                const teamsData = parseCSV(csvText);
-                renderTeams(teamsData);
-            } catch (error) {
-                console.error("Fetch Error:", error);
-                document.getElementById('teams-container').innerHTML = `
-                    <p class="error-msg">Error loading data. Please check the CSV link.</p>`;
-            }
+        function fetchData() {
+            const oldScript = document.getElementById('jsonp-data');
+            if (oldScript) oldScript.remove();
+
+            const script = document.createElement('script');
+            script.id = 'jsonp-data';
+            script.src = API_URL + "?action=getWebsiteData&callback=renderData&_=" + new Date().getTime();
+            document.body.appendChild(script);
         }
 
-        // Simple CSV Parser specifically for your sheet structure
-        function parseCSV(csvText) {
-            const lines = csvText.split("\n");
-            const teams = [];
-
-            // Start from 1 to skip the header row
-            for (let i = 1; i < lines.length; i++) {
-                // Handle commas inside quotes (e.g., "Hello, World")
-                const row = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
-                const cleanRow = row.map(cell => cell.replace(/^"|"$/g, '').trim());
-
-                if (cleanRow.length < 20) continue; // Skip empty rows
-
-                const teamName = cleanRow[1];    // Column B
-                const courseName = cleanRow[2];  // Column C
-                const projectTitle = cleanRow[20]; // Column U (Index 20)
-
-                if (!teamName) continue;
-
-                const members = [];
-                // Map Members (Leader at 6/7, Member 2 at 10/11, etc.)
-                const memberIndices = [
-                    { name: 6, id: 7 }, 
-                    { name: 10, id: 11 }, 
-                    { name: 12, id: 13 }, 
-                    { name: 14, id: 15 }, 
-                    { name: 16, id: 17 }, 
-                    { name: 18, id: 19 }
-                ];
-
-                memberIndices.forEach((idx, index) => {
-                    const name = cleanRow[idx.name];
-                    const id = cleanRow[idx.id];
-                    if (name && id) {
-                        members.push({ name: name, id: id, isLeader: index === 0 });
-                    }
-                });
-
-                if (members.length > 0) {
-                    teams.push({ teamName, projectTitle, courseName, members });
-                }
-            }
-            return teams;
-        }
-
-        function renderTeams(teams) {
-            const container = document.getElementById('teams-container');
-            container.innerHTML = ''; 
-
-            if (!teams || teams.length === 0) {
-                container.innerHTML = '<p style="text-align:center; font-weight:bold; color:#666;">No teams found in the database.</p>';
+        function renderData(data) {
+            if (!data || !data.success) {
+                document.getElementById('teams-container').innerHTML = `<p style="text-align:center; color:red;">Error loading data.</p>`;
                 return;
             }
 
-            teams.forEach(team => {
-                const card = document.createElement('div');
-                card.className = 'team-card';
+            // 1. Update Stats
+            animateValue("total-teams", 0, data.stats.totalTeams, 1000);
+            animateValue("total-projects", 0, data.stats.totalProjects, 1000);
+            animateValue("total-participants", 0, data.stats.totalParticipants, 1000);
 
+            // 2. Render Teams
+            const container = document.getElementById('teams-container');
+            container.innerHTML = ''; // Clear loader
+
+            if (data.teams.length === 0) {
+                container.innerHTML = '<p style="text-align:center;">No teams found.</p>';
+                return;
+            }
+
+            data.teams.forEach(team => {
                 let memberRows = '';
                 team.members.forEach(member => {
                     const badge = member.isLeader 
@@ -156,36 +185,49 @@
                         <tr>
                             <td>
                                 <div style="font-weight: 700;">${member.name}</div>
-                                <div style="font-size: 12px; color: #666;">ID: ${member.id}</div>
+                                <div style="font-size: 0.8rem; color: #666;">ID: ${member.id}</div>
                             </td>
                             <td style="text-align: right;">${badge}</td>
                         </tr>
                     `;
                 });
 
-                card.innerHTML = `
-                    <div class="project-header">
-                        <div class="course-name">${team.courseName}</div>
-                        <div class="project-title">${team.projectTitle}</div>
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="project-header">
+                            <div class="course-name">${team.courseName}</div>
+                            <div class="project-title">${team.projectTitle}</div>
+                        </div>
+                        <table class="participant-table">
+                            <thead>
+                                <tr>
+                                    <th>Participant Name</th>
+                                    <th style="text-align: right;">Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${memberRows}
+                            </tbody>
+                        </table>
                     </div>
-                    <table class="participant-table">
-                        <thead>
-                            <tr>
-                                <th>Participant Name</th>
-                                <th style="text-align: right;">Role</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${memberRows}
-                        </tbody>
-                    </table>
                 `;
-
-                container.appendChild(card);
             });
         }
 
-        document.addEventListener('DOMContentLoaded', fetchTeams);
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            if (!obj) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        fetchData();
     </script>
 </body>
 </html>
