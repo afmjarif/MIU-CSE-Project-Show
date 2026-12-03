@@ -6,10 +6,110 @@
     <title>MIU CSE Project Show - Home</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom styles specifically for this page's new layout */
+        .hero {
+            position: relative;
+            padding-top: 120px; /* Space for absolute logos */
+        }
+        .hero-logo-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .hero-logo-right {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .event-date-text {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Teacher Grid - 3 per row */
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto 50px auto;
+        }
+        .teacher-card {
+            padding: 30px 20px;
+        }
+        .teacher-card img {
+            width: 150px; /* Increased image size */
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            margin-bottom: 20px;
+        }
+        .teacher-card h3 { font-size: 1.3rem; }
+        .teacher-card .deg { font-size: 0.95rem; margin-bottom: 5px; }
+        .teacher-card .course { font-size: 1rem; }
+
+        /* Course List Links */
+        .course-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .course-link-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: 0.3s;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .course-link-card:hover {
+            border-color: var(--accent);
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(212,175,55,0.15);
+        }
+        .course-link-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        .course-link-card .arrow {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        /* Responsive fixes */
+        @media (max-width: 992px) {
+            .teacher-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero { padding-top: 100px; }
+            .hero-logo-left, .hero-logo-right { height: 50px; top: 10px; }
+            .hero-logo-left { left: 10px; }
+            .hero-logo-right { right: 10px; }
+            .teacher-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
-        <!-- Hyperlink added here -->
         <a href="https://afmjarif.github.io/MIU-CSE-Project-Show/" class="nav-brand">MIU CSE Project Show</a>
         <div class="nav-links">
             <a href="index.html" class="active">Home</a>
@@ -20,14 +120,16 @@
         </div>
     </nav>
 
+    <!-- HERO SECTION -->
     <div class="hero">
-        <div class="hero-logos">
-            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-3.png" alt="Project Show">
-            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU">
-            <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/club-logo.png" alt="Club">
-        </div>
+        <!-- Logos placed in corners -->
+        <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-3.png" alt="Project Show Logo" class="hero-logo-left">
+        <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU Logo" class="hero-logo-right">
+
         <h1>MIU CSE PROJECT SHOW</h1>
         <p class="subtitle">Fall 2026</p>
+        <div class="event-date-text">📅 8 December 2026</div>
+        
         <div id="countdown" style="display:flex; justify-content:center; gap:15px; margin-top:20px;">
             <div class="countdown-box" style="background:rgba(0,0,0,0.3); padding:10px 15px; border-radius:10px;"><h3 id="days" style="color:#D4AF37; font-size:2rem; margin:0;">00</h3><p style="font-size:0.7rem; margin:0;">DAYS</p></div>
             <div class="countdown-box" style="background:rgba(0,0,0,0.3); padding:10px 15px; border-radius:10px;"><h3 id="hours" style="color:#D4AF37; font-size:2rem; margin:0;">00</h3><p style="font-size:0.7rem; margin:0;">HRS</p></div>
@@ -43,7 +145,7 @@
     </div>
 
     <div class="container">
-                <!-- Teachers -->
+        <!-- Teachers -->
         <div class="section-header"><h2>Course Teachers</h2><p>The mentors guiding our students</p></div>
         <div class="teacher-grid">
             <!-- Teacher 1 -->
@@ -95,22 +197,83 @@
             </div>
         </div>
 
-        <div class="section-header" style="margin-top:50px;"><h2>🏆 Hall of Fame</h2><p>Results will be announced soon</p></div>
-        <div class="result-grid">
-            <div class="result-card">
-                <span class="badge champion">CHAMPION</span>
-                <div class="project-image">Result Pending</div>
-                <div class="info"><h4>Team Name</h4><p>Course Name</p></div>
+        <!-- Hall of Fame (Per Course) -->
+        <div class="section-header" style="margin-top:50px;"><h2>🏆 Hall of Fame</h2><p>Celebrating the champions of each course</p></div>
+        
+        <div class="hall-of-fame-container">
+            
+            <!-- Course 1: OOP -->
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Object-Oriented Programming</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
             </div>
-            <div class="result-card">
-                <span class="badge runnerup">RUNNER UP</span>
-                <div class="project-image">Result Pending</div>
-                <div class="info"><h4>Team Name</h4><p>Course Name</p></div>
+
+            <!-- Course 2: DLD -->
+            <div class="course-result-section" style="margin-bottom: 40px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Digital Logic Design</h3>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <div class="project-image">Result Pending</div>
+                        <div class="info"><h4>Team Name</h4><p>Project Title</p></div>
+                    </div>
+                </div>
             </div>
+
+            <!-- You can copy/paste the block above for other courses -->
+            
         </div>
 
-        <div class="section-header" style="margin-top:50px;"><h2>Participating Teams</h2></div>
-        <div id="teams-container"></div>
+        <!-- Course Links Section (Replacing Team Cards) -->
+        <div class="section-header" style="margin-top:50px;"><h2>Participating Courses</h2><p>Click on a course to view the participating teams</p></div>
+        
+        <div class="course-list-container">
+            <!-- These links will take the user to teams.html -->
+            <a href="teams.html#oop" class="course-link-card">
+                <h4>Object-Oriented Programming</h4>
+                <span class="arrow">→</span>
+            </a>
+            <a href="teams.html#dld" class="course-link-card">
+                <h4>Digital Logic Design</h4>
+                <span class="arrow">→</span>
+            </a>
+            <a href="teams.html#sad" class="course-link-card">
+                <h4>Systems Analysis and Design</h4>
+                <span class="arrow">→</span>
+            </a>
+            <a href="teams.html#dbms" class="course-link-card">
+                <h4>Database Management Systems</h4>
+                <span class="arrow">→</span>
+            </a>
+            <a href="teams.html#web" class="course-link-card">
+                <h4>Internet and Web Programming</h4>
+                <span class="arrow">→</span>
+            </a>
+            <a href="teams.html#nlp" class="course-link-card">
+                <h4>Natural Language Processing</h4>
+                <span class="arrow">→</span>
+            </a>
+            <a href="teams.html#micro" class="course-link-card">
+                <h4>Microprocessors and Embedded Systems</h4>
+                <span class="arrow">→</span>
+            </a>
+        </div>
     </div>
 
     <footer>
@@ -118,6 +281,11 @@
         <p>Creating Tech Leaders of Tomorrow</p>
         <p>© 2026 MIU CSE Club. All rights reserved.</p>
     </footer>
+    
     <script src="script.js"></script>
+    <script>
+        // Update the countdown date specifically for this page
+        const eventDate = new Date(2026, 11, 8, 10, 0, 0).getTime(); // December 8, 2026
+    </script>
 </body>
 </html>
