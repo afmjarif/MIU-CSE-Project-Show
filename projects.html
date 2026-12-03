@@ -5,7 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - MIU CSE Project Show</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --primary: #0B3B24; --accent: #D4AF37; --bg: #F4F7F9; --text: #1A1A1A; --card-bg: #FFFFFF; --border: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar { background: var(--primary); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        /* Layout */
+        .container { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2rem; color: var(--primary); font-weight: 900; }
+        .section-header p { color: #666; }
+
+        /* Projects Grid */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .project-image { width: 100%; height: 200px; background: #e2e8f0; object-fit: cover; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: bold; }
+        .project-info { padding: 20px; }
+        .project-info h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
+        .project-info .team-name { color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; }
+        .project-info .course-name { color: #666; font-size: 0.85rem; }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; border-top: 5px solid var(--accent); margin-top: auto; }
+        footer h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
+        footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
+
+        @media (max-width: 768px) { .navbar { flex-direction: column; gap: 15px; } .project-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -21,10 +56,8 @@
 
     <div class="container">
         <div class="section-header"><h2>All Projects</h2><p>Explore the innovative work of our students</p></div>
-        <!-- Dynamic Container for Projects -->
         <div class="project-grid" id="projects-container">
-            <!-- Loading message -->
-            <p style="text-align:center; width:100%; color:#666;">Loading projects...</p>
+            <p style="text-align:center; width:100%; color:#666;">Loading projects data from database...</p>
         </div>
     </div>
 
@@ -33,6 +66,53 @@
         <p>Creating Tech Leaders of Tomorrow</p>
         <p>© 2026 MIU CSE Club. All rights reserved.</p>
     </footer>
-    <script src="script.js"></script>
+
+    <script>
+        // ⚠️ YOUR API URL
+        const API_URL = "https://script.google.com/macros/s/AKfycbxGboS_5jdqadi1deVmLXdxLCoz_SU-Amb2hxvceiQtdR7ouKpzMai-uDBL8JXpUht0/exec";
+
+        function fetchData() {
+            const oldScript = document.getElementById('jsonp-data');
+            if (oldScript) oldScript.remove();
+
+            const script = document.createElement('script');
+            script.id = 'jsonp-data';
+            script.src = API_URL + "?action=getWebsiteData&callback=renderData&_=" + new Date().getTime();
+            script.onerror = function() { document.getElementById('projects-container').innerHTML = "<p style='color:red; text-align:center; width:100%;'>Network Error: Failed to connect to API.</p>"; };
+            document.body.appendChild(script);
+        }
+
+        function renderData(data) {
+            const container = document.getElementById('projects-container');
+            if (!data || !data.success || !data.courses) {
+                container.innerHTML = "<p style='color:red; text-align:center; width:100%;'>Error: Invalid data received from API.</p>";
+                return;
+            }
+
+            container.innerHTML = '';
+            
+            if (data.courses.length === 0) {
+                container.innerHTML = '<p style="text-align:center; width:100%;">No projects found.</p>';
+                return;
+            }
+
+            data.courses.forEach(course => {
+                course.teams.forEach(team => {
+                    container.innerHTML += `
+                        <div class="project-card">
+                            <div class="project-image">No Image Yet</div>
+                            <div class="project-info">
+                                <div class="team-name">${team.teamName}</div>
+                                <h3>${team.projectTitle}</h3>
+                                <div class="course-name">${course.courseName}</div>
+                            </div>
+                        </div>`;
+                });
+            });
+        }
+
+        // Start fetching
+        document.addEventListener('DOMContentLoaded', fetchData);
+    </script>
 </body>
 </html>
