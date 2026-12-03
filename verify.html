@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification - MIU CSE Project Show</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- ✅ Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #F5F7FA; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+            transition: background-color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-15px); }
+            20%, 40%, 60%, 80% { transform: translateX(15px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ==========================================
+           ✅ LOADER (Separated Orbits)
+           ========================================== */
+        .loader-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-container img {
+            width: 55px;
+            height: 55px;
+            position: relative;
+            z-index: 3;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .outer-orbit {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: #00C2FF;
+            border-right-color: #00C2FF;
+            animation: spinClockwise 1.5s linear infinite;
+            z-index: 1;
+        }
+
+        .inner-orbit {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            animation: spinCounterClockwise 3s linear infinite;
+            z-index: 2;
+        }
+
+        .inner-orbit div {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00C2FF;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            margin-top: -4px;
+            margin-left: -4px;
+            box-shadow: 0 0 8px rgba(0, 194, 255, 0.6);
+        }
+
+        .inner-orbit div:nth-child(1) { transform: rotate(0deg) translate(50px) rotate(0deg); }
+        .inner-orbit div:nth-child(2) { transform: rotate(72deg) translate(50px) rotate(-72deg); }
+        .inner-orbit div:nth-child(3) { transform: rotate(144deg) translate(50px) rotate(-144deg); }
+        .inner-orbit div:nth-child(4) { transform: rotate(216deg) translate(50px) rotate(-216deg); }
+        .inner-orbit div:nth-child(5) { transform: rotate(288deg) translate(50px) rotate(-288deg); }
+
+        @keyframes spinClockwise {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinCounterClockwise {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        /* ========================================== */
+
+        .verify-card { 
+            background: white; 
+            max-width: 700px; 
+            width: 100%; 
+            border-radius: 24px; 
+            box-shadow: 0 15px 40px rgba(10,37,64,0.1); 
+            overflow: hidden; 
+            text-align: center; 
+            padding: 50px 40px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        .animate-pop { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .animate-shake { animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
+
+        .badge { 
+            padding: 15px 40px; 
+            border-radius: 50px; 
+            font-weight: 900; 
+            font-size: 32px; 
+            display: inline-block; 
+            margin-bottom: 25px; 
+            letter-spacing: 3px; 
+        }
+        .success-badge { background: #10B981; color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); }
+        .error-badge { background: #EF4444; color: white; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3); }
+
+        h1 { color: #0A2540; font-size: 32px; font-weight: 900; margin-bottom: 10px; }
+        h2 { color: #0A2540; font-size: 20px; font-weight: 800; margin-bottom: 5px; }
+        .tagline { color: #666; font-size: 14px; font-style: italic; margin-bottom: 35px; }
+
+        .info-container { background: #F8FAFC; border-radius: 16px; padding: 25px; margin-bottom: 35px; }
+        .info-row { display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding: 15px 0; font-size: 18px; }
+        .info-row:last-child { border-bottom: none; }
+        .info-row span:first-child { color: #64748B; font-weight: 600; }
+        .info-row span:last-child { color: #0A2540; font-weight: 800; text-align: right; }
+
+        .btn { 
+            display: inline-block; 
+            background: #0A2540; 
+            color: white; 
+            padding: 18px 40px; 
+            text-decoration: none; 
+            border-radius: 12px; 
+            font-weight: 800; 
+            font-size: 18px;
+            transition: 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(10,37,64,0.2);
+        }
+        .btn:hover { background: #00C2FF; color: #0A2540; transform: translateY(-2px); }
+
+        .error-msg { font-size: 16px; color: #666; margin-bottom: 20px; }
+
+        footer { background: #0A2540; color: white; text-align: center; padding: 40px 20px; margin-top: auto; }
+        footer h3 { color: #FFD700; font-size: 20px; margin-bottom: 10px; font-weight: 900; }
+        footer p { opacity: 0.8; margin-bottom: 8px; font-size: 14px; }
+        footer a { color: #00C2FF; text-decoration: none; font-weight: 600; transition: 0.2s; }
+        footer a:hover { text-decoration: underline; color: #FFD700; }
+        .footer-links { margin: 20px 0; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-dev { margin-top: 25px; font-size: 13px; opacity: 0.7; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+        @media (max-width: 600px) {
+            .verify-card { padding: 30px 20px; }
+            .badge { font-size: 24px; padding: 12px 30px; }
+            h1 { font-size: 26px; }
+            .info-row { font-size: 15px; flex-direction: column; text-align: center; gap: 5px; }
+            .info-row span:last-child { text-align: center; }
+        }
+    </style>
+</head>
+<body id="body-bg">
+
+    <div class="main-content">
+        <div class="verify-card" id="card">
+            
+            <div class="loader-container">
+                <img src="assets/logo.png" alt="Loading...">
+                <div class="outer-orbit"></div>
+                <div class="inner-orbit">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+            
+            <p style="color:#666; font-weight:600;">Verifying Certificate...</p>
+        </div>
+    </div>
+
+    <footer>
+        <h3>MIU CSE CLUB</h3>
+        <p>Creating Tech Leaders of Tomorrow</p>
+        <p>© 2025 MIU CSE Club. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="mailto:cse_club@manarat.ac.bd">📧 cse_club@manarat.ac.bd</a>
+            <a href="https://www.facebook.com/miucseclub/" target="_blank">🌐 Facebook Page</a>
+        </div>
+        <div class="footer-dev">Developed with 💙 by <a href="https://github.com/afmjarif" target="_blank">AFM Jarif</a></div>
+    </footer>
+
+    <!-- Audio Elements -->
+    <audio id="successSound" src="assets/success.mp3" preload="auto"></audio>
+    <audio id="errorSound" src="assets/error.mp3" preload="auto"></audio>
+
+    <script>
+        // ✅ Unlock audio on first user click anywhere
+        let audioUnlocked = false;
+        document.addEventListener('click', function() {
+            if (!audioUnlocked) {
+                var s = document.getElementById('successSound');
+                var e = document.getElementById('errorSound');
+                if (s) { s.volume = 0; s.play().then(() => { s.pause(); s.currentTime = 0; s.volume = 0.6; }); }
+                if (e) { e.volume = 0; e.play().then(() => { e.pause(); e.currentTime = 0; e.volume = 0.6; }); }
+                audioUnlocked = true;
+            }
+        });
+
+        // ⚠️ REPLACE THIS WITH YOUR NEW APPS SCRIPT WEB APP URL
+        const API_URL = "https://script.google.com/macros/s/YOUR_NEW_SCRIPT_ID/exec";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('id'); // Using 'id' to match the QR code generated in QR.gs
+
+        if (!studentId) {
+            showInvalid("No Student ID Found in URL.");
+        } else {
+            // Using modern fetch instead of JSONP
+            fetch(API_URL + "?action=verify&id=" + encodeURIComponent(studentId))
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.success === true && data.studentId === studentId) {
+                        showValid(data);
+                    } else {
+                        showInvalid(data && data.message ? data.message : "This certificate could not be verified.");
+                    }
+                })
+                .catch(error => {
+                    console.error("Fetch Error:", error);
+                    showInvalid("Network Error. Could not connect to the database.");
+                });
+        }
+
+        function showValid(data) {
+            const card = document.getElementById('card');
+            card.classList.add('animate-pop');
+            
+            // Updated fields to match Project Show
+            card.innerHTML = `
+                <div class="badge success-badge">✓ VERIFIED</div>
+                <h1>Certificate Verified</h1>
+                <h2>MIU CSE Project Show ${data.term || '2025'}</h2>
+                <div class="tagline">System Analysis and Design Lab</div>
+                <div class="info-container">
+                    <div class="info-row"><span>Name</span> <span>${data.name || "N/A"}</span></div>
+                    <div class="info-row"><span>Student ID</span> <span>${data.studentId || "N/A"}</span></div>
+                    <div class="info-row"><span>Course Name</span> <span>${data.courseName || "N/A"}</span></div>
+                    <div class="info-row"><span>Team Name</span> <span>${data.teamName || "N/A"}</span></div>
+                    <div class="info-row"><span>Batch</span> <span>${data.batch || "N/A"}</span></div>
+                </div>
+                <a href="${data.certificateLink}" target="_blank" class="btn">📥 Download Certificate</a>
+            `;
+
+            playSound('successSound');
+            fireConfetti();
+        }
+
+        function showInvalid(msg) {
+            const card = document.getElementById('card');
+            const body = document.getElementById('body-bg');
+
+            body.style.backgroundColor = "#FEE2E2"; 
+            card.classList.add('animate-shake'); 
+            
+            card.innerHTML = `
+                <div class="badge error-badge">✖ INVALID</div>
+                <h1 style="color:#991B1B;">Verification Failed</h1>
+                <p class="error-msg">${msg}</p>
+                <p style="color:#666; font-size:14px;">If you believe this is a mistake, please contact the MIU CSE Club.</p>
+            `;
+
+            playSound('errorSound');
+        }
+
+        function playSound(id) {
+            var audio = document.getElementById(id);
+            if (audio) {
+                audio.currentTime = 0;
+                audio.volume = 0.6;
+                var playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(function(error) {
+                        // Auto-play was blocked by browser
+                    });
+                }
+            }
+        }
+
+        function fireConfetti() {
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#0A2540', '#00C2FF', '#FFD700', '#10B981', '#EF4444'] });
+            setTimeout(() => { confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors: ['#0A2540', '#00C2FF', '#FFD700'] }); }, 250);
+            setTimeout(() => { confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors: ['#10B981', '#EF4444', '#FFD700'] }); }, 400);
+            
+            var end = Date.now() + (3 * 1000);
+            (function frame() {
+                confetti({ particleCount: 2, angle: 90, spread: 45, origin: { x: Math.random(), y: -0.1 }, colors: ['#0A2540', '#00C2FF', '#FFD700', '#10B981', '#EF4444'], gravity: 0.8, scalar: 1.2, drift: (Math.random() - 0.5) * 1 });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
