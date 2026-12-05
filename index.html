@@ -17,9 +17,9 @@
             position: relative;
             padding-top: 100px;
             padding-bottom: 60px;
+            background: linear-gradient(135deg, #0B3B24 0%, #145A38 100%);
         }
         
-        /* Project Show Logo - Top Left */
         .hero-logo-left {
             position: absolute;
             top: 20px;
@@ -28,56 +28,71 @@
             object-fit: contain;
         }
 
-        /* MIU and Club Logos - Top Right with White Background */
         .hero-logo-right-group {
             position: absolute;
             top: 20px;
             right: 20px;
             display: flex;
-            gap: 15px;
+            gap: 12px;
             background: white;
-            padding: 10px 20px;
+            padding: 8px 15px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            align-items: center;
         }
         .hero-logo-right-group img {
-            height: 60px;
+            height: 80px;
             object-fit: contain;
         }
 
-        /* --- FLIP CLOCK OVERRIDES --- */
+        /* --- SKY BLUE TEXT & FLIP CLOCK --- */
+        .hero h1 {
+            color: #87CEEB;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero .subtitle {
+            color: #ADD8E6;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
         .event-date-text {
             font-size: 1.2rem;
-            color: #fff;
+            color: #00BFFF;
             margin-top: 15px;
-            margin-bottom: 10px;
+            margin-bottom: 30px;
             letter-spacing: 2px;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
         }
 
-        /* FlipDown Container */
         .flipdown {
-            margin: 20px auto 40px auto;
-            width: auto;
-            height: auto;
+            margin: 0 auto 40px auto;
+            width: 100%;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
-        /* Customizing the FlipDown Theme to match your Green/Gold */
         .flipdown.flipdown__theme-dark .rotor-group-heading {
-            color: var(--accent); /* Gold */
+            color: #87CEEB;
             font-family: 'Inter', sans-serif;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
+        
         .flipdown.flipdown__theme-dark .rotor-group {
-            margin-right: 10px;
+            margin-right: 15px;
         }
         
-        /* Make the flip cards slightly larger */
         .flipdown .rotor {
             width: 60px;
             height: 80px;
@@ -92,13 +107,14 @@
             max-width: 1100px;
             margin: 0 auto 50px auto;
         }
-        .teacher-card { padding: 30px 20px; }
+        .teacher-card { padding: 30px 20px; text-align: center; }
         .teacher-card img {
             width: 150px; height: 150px; border-radius: 50%;
             object-fit: cover; border: 4px solid var(--accent); margin-bottom: 20px;
         }
-        .teacher-card h3 { font-size: 1.3rem; }
-        .teacher-card .deg { font-size: 0.95rem; margin-bottom: 5px; }
+        .teacher-card h3 { font-size: 1.3rem; color: var(--primary); }
+        .teacher-card .deg { font-size: 0.95rem; color: #666; margin-bottom: 5px; }
+        .teacher-card .course { font-size: 1rem; color: var(--accent); font-weight: 700; }
         
         .course-list-container {
             display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto;
@@ -117,14 +133,13 @@
         /* Responsive */
         @media (max-width: 992px) { .teacher-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
-            .hero { padding-top: 140px; }
-            .hero-logo-left { height: 50px; top: 20px; left: 15px; }
-            .hero-logo-right-group { right: 15px; padding: 5px 10px; gap: 10px; }
-            .hero-logo-right-group img { height: 40px; }
+            .hero { padding-top: 160px; }
+            .hero-logo-left { height: 60px; top: 15px; left: 15px; }
+            .hero-logo-right-group { top: 80px; right: 15px; padding: 6px 10px; gap: 8px; }
+            .hero-logo-right-group img { height: 50px; }
             .teacher-grid { grid-template-columns: 1fr; }
-            
-            /* Make flipdown smaller on mobile */
             .flipdown .rotor { width: 40px; height: 55px; font-size: 2rem; }
+            .hero h1 { font-size: 2.2rem; }
         }
     </style>
 </head>
@@ -142,10 +157,8 @@
 
     <!-- HERO SECTION -->
     <div class="hero">
-        <!-- Project Show Logo (Left) -->
         <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-3.png" alt="Project Show Logo" class="hero-logo-left">
         
-        <!-- MIU & Club Logos (Right with background) -->
         <div class="hero-logo-right-group">
             <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/logo-2.png" alt="MIU Logo">
             <img src="https://raw.githubusercontent.com/afmjarif/MIU-CSE-Project-Show/main/assets/club-logo.png" alt="Club Logo">
@@ -154,9 +167,8 @@
         <h1>MIU CSE PROJECT SHOW</h1>
         <p class="subtitle">Fall 2026</p>
         
-        <div class="event-date-text">Event Date: 8 December 2026</div>
+        <div class="event-date-text">📅 Event Date: 8 December 2026</div>
         
-        <!-- THE FLIP CLOCK CONTAINER -->
         <div id="flipdown" class="flipdown"></div>
     </div>
 
@@ -208,12 +220,14 @@
             </div>
         </div>
 
-        <!-- Hall of Fame -->
+        <!-- HALL OF FAME: ALL COURSES -->
         <div class="section-header" style="margin-top:50px;"><h2>🏆 Hall of Fame</h2><p>Celebrating the champions of each course</p></div>
         
         <div class="hall-of-fame-container">
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Natural Language Processing</h3>
+            
+            <!-- 1. Object-Oriented Programming -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Object-Oriented Programming</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -228,8 +242,9 @@
                 </div>
             </div>
 
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Microprocessors, Microcontrollers and Embedded System</h3>
+            <!-- 2. Digital Logic Design -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Digital Logic Design</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -244,8 +259,9 @@
                 </div>
             </div>
 
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Internet and Web Programming</h3>
+            <!-- 3. Systems Analysis and Design -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Systems Analysis and Design</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -260,8 +276,9 @@
                 </div>
             </div>
 
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Systems Analysis and Design</h3>
+            <!-- 4. Database Management Systems -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Database Management Systems</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -276,8 +293,9 @@
                 </div>
             </div>
 
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Database Management Systems</h3>
+            <!-- 5. Internet and Web Programming -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Internet and Web Programming</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -292,8 +310,9 @@
                 </div>
             </div>
 
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Digital Logic Design</h3>
+            <!-- 6. Natural Language Processing -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Natural Language Processing</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -308,8 +327,9 @@
                 </div>
             </div>
 
-            <div class="course-result-section" style="margin-bottom: 40px;">
-                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">Object-Oriented Programming</h3>
+            <!-- 7. Microprocessors and Embedded Systems -->
+            <div class="course-result-section" style="margin-bottom: 50px;">
+                <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Microprocessors, Microcontrollers and Embedded Systems</h3>
                 <div class="result-grid">
                     <div class="result-card">
                         <span class="badge champion">CHAMPION</span>
@@ -323,7 +343,7 @@
                     </div>
                 </div>
             </div>
-            <!-- Add other courses here as needed -->
+
         </div>
 
         <!-- Course Links Section -->
@@ -366,24 +386,20 @@
         <p>Creating Tech Leaders of Tomorrow</p>
         <p>© 2026 MIU CSE Club. All rights reserved.</p>
     </footer>
-    
-    <script src="script.js"></script>
-    
-    <!-- Initialize the Flip Down Clock -->
+
     <script>
+        // Initialize the Flip Down Clock
         document.addEventListener('DOMContentLoaded', function() {
-            // Set the date we're counting down to
-            // Format: new Date(Year, Month (0-11), Day, Hour, Minute, Second)
-            // Note: Month is 0-indexed, so 11 = December
+            // December 8, 2026 at 10:00 AM
             var countDownDate = new Date(2026, 11, 8, 10, 0, 0).getTime();
             
-            // Initialize FlipDown
-            // The second argument 'flipdown' is the ID of the div container
-            var flipdown = new FlipDown(countDownDate / 1000, 'flipdown', {
+            new FlipDown(countDownDate / 1000, 'flipdown', {
                 theme: 'dark',
                 headings: ['Days', 'Hours', 'Minutes', 'Seconds']
             }).start();
         });
     </script>
+    
+    <script src="script.js"></script>
 </body>
 </html>
