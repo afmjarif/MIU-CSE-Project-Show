@@ -5,60 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teams - MIU CSE Project Show</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <style>
-        :root { --primary: #0B3B24; --accent: #D4AF37; --bg: #F4F7F9; --text: #1A1A1A; --card-bg: #FFFFFF; --border: #E2E8F0; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
-        a { text-decoration: none; color: inherit; }
-
-        .navbar { background: var(--primary); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-        .nav-links { display: flex; gap: 20px; }
-        .nav-links a { font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-
-        .container { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
-        .section-header { text-align: center; margin-bottom: 40px; }
-        .section-header h2 { font-size: 2rem; color: var(--primary); font-weight: 900; }
-        .section-header p { color: #666; }
-
-        /* --- SKELETON LOADER ANIMATION --- */
-        @keyframes pulse {
-            0% { background-color: #e2e8f0; }
-            50% { background-color: #cbd5e1; }
-            100% { background-color: #e2e8f0; }
-        }
-        .skeleton-card {
-            background: white; border-radius: 16px; height: 250px;
-            border: 1px solid var(--border); padding: 20px;
-            animation: pulse 1.5s infinite ease-in-out;
-            display: flex; flex-direction: column; gap: 10px;
-        }
+        @keyframes pulse { 0% { background-color: #e2e8f0; } 50% { background-color: #cbd5e1; } 100% { background-color: #e2e8f0; } }
+        .skeleton-card { background: white; border-radius: 16px; height: 250px; border: 1px solid #E2E8F0; padding: 20px; animation: pulse 1.5s infinite; display: flex; flex-direction: column; gap: 10px; }
         .skeleton-header { height: 40px; width: 80%; border-radius: 8px; background: #cbd5e1; }
         .skeleton-line { height: 15px; width: 100%; border-radius: 4px; background: #cbd5e1; }
-        .skeleton-line.short { width: 60%; }
-
-        /* --- TEAM CARDS --- */
-        .course-section { margin-bottom: 50px; }
-        .course-title { font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
-        .team-card { background: white; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid var(--border); overflow: hidden; }
-        .team-header { background: var(--primary); color: white; padding: 15px 20px; }
-        .team-header h4 { font-size: 1.1rem; margin-bottom: 5px; }
-        .team-header .project-title { font-size: 0.85rem; color: var(--accent); font-weight: 600; text-transform: uppercase; }
-        
-        .participant-table { width: 100%; border-collapse: collapse; }
-        .participant-table th { background: #F8FAFC; font-size: 0.75rem; text-transform: uppercase; color: #666; padding: 10px 15px; text-align: left; border-bottom: 1px solid var(--border); }
-        .participant-table td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-        .role-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
-        .role-leader { background: #FEF3C7; color: #92400E; }
-        .role-member { background: #E0E7FF; color: #3730A3; }
-
-        footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; border-top: 5px solid var(--accent); margin-top: auto; }
-        footer h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
-        footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
-
-        @media (max-width: 768px) { .navbar { flex-direction: column; gap: 15px; } .team-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -75,19 +27,11 @@
 
     <div class="container">
         <div class="section-header"><h2>Participating Teams</h2><p>Meet the brilliant minds behind the projects</p></div>
-        <div id="teams-container" class="team-grid">
-            <!-- SKELETON LOADER -->
-            <div class="skeleton-card">
-                <div class="skeleton-header"></div>
-                <div class="skeleton-line"></div>
-                <div class="skeleton-line"></div>
-                <div class="skeleton-line short"></div>
-            </div>
-            <div class="skeleton-card">
-                <div class="skeleton-header"></div>
-                <div class="skeleton-line"></div>
-                <div class="skeleton-line"></div>
-                <div class="skeleton-line short"></div>
+        <div id="teams-container">
+            <div class="team-grid">
+                <div class="skeleton-card"><div class="skeleton-header"></div><div class="skeleton-line"></div></div>
+                <div class="skeleton-card"><div class="skeleton-header"></div><div class="skeleton-line"></div></div>
+                <div class="skeleton-card"><div class="skeleton-header"></div><div class="skeleton-line"></div></div>
             </div>
         </div>
     </div>
@@ -99,83 +43,89 @@
     </footer>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzHWwWuJaNSfAOULyggVmEfZbKZZ4xql-kW776qm2QSwFaXOEMpW96xt3he0bvgh8WQ2A/exec";
-        const CACHE_KEY = "miu_teams_data_v1";
+        // ⚠️ PUT YOUR GOOGLE SHEET ID HERE
+        const SHEET_ID = "1BXVCdVzzC8xzpnMAz-Oeeo29Tp4ZqpvQhN_RlRyQDQk"; 
+        
+        // ⚠️ PUT YOUR EXACT TAB NAME HERE (Case sensitive)
+        const SHEET_NAME = "MIU CSE Project Show-DB"; 
 
-        async function fetchData() {
-            // 1. CHECK CACHE FIRST (Instant Load)
-            const cachedData = localStorage.getItem(CACHE_KEY);
-            if (cachedData) {
-                try {
-                    renderData(JSON.parse(cachedData));
-                } catch(e) {
-                    localStorage.removeItem(CACHE_KEY);
-                }
-            }
+        function fetchTeamsData() {
+            const container = document.getElementById('teams-container');
+            
+            // Google Visualization API URL
+            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-            // 2. FETCH FRESH DATA USING FETCH API
-            try {
-                const url = API_URL + "?action=getWebsiteData&_=" + new Date().getTime();
-                const response = await fetch(url);
-                
-                if (!response.ok) {
-                    throw new Error(`HTTP Error: ${response.status}`);
-                }
-                
-                // Get the raw text response
-                const text = await response.text();
-                
-                // Extract the JSON object out of the text
-                const start = text.indexOf("{");
-                const end = text.lastIndexOf("}");
-                
-                if (start === -1 || end === -1) {
-                    throw new Error("Invalid data format received from API.");
-                }
+            fetch(url)
+                .then(res => res.text())
+                .then(text => {
+                    // Extract JSON from Google's response
+                    const start = text.indexOf("{");
+                    const end = text.lastIndexOf("}");
+                    if (start === -1 || end === -1) throw new Error("Invalid data format");
+                    
+                    const json = JSON.parse(text.substring(start, end + 1));
+                    if (!json.table || !json.table.rows) throw new Error("No data found");
 
-                const jsonText = text.substring(start, end + 1);
-                const data = JSON.parse(jsonText);
-
-                // Save to cache for next time
-                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-                
-                // Re-render
-                renderData(data);
-
-            } catch (error) {
-                console.error("Fetch Error:", error);
-                // Only show error if we don't have cached data to display
-                if (!cachedData) {
-                    document.getElementById('teams-container').innerHTML = `
-                        <p style='color:red; width:100%; text-align:center; grid-column: 1 / -1;'>
-                            Error: ${error.message}<br>
-                            <span style="font-size:12px;">Make sure the Apps Script is deployed to "Anyone".</span>
-                        </p>`;
-                }
-            }
+                    renderTeams(json.table.rows);
+                })
+                .catch(error => {
+                    container.innerHTML = `<p style="text-align:center; color:red; width:100%;">Error: ${error.message}. Ensure the sheet is shared publicly.</p>`;
+                });
         }
 
-        function renderData(data) {
+        function renderTeams(rows) {
             const container = document.getElementById('teams-container');
-            if (!data || !data.success || !data.courses) return;
-
             container.innerHTML = ''; 
 
-            if (data.courses.length === 0) {
+            // Helper to safely get values
+            const getVal = (row, index) => (row.c[index] && row.c[index].v) ? String(row.c[index].v).trim() : "";
+
+            let coursesMap = {};
+
+            rows.forEach(row => {
+                // Adjust these indexes if your sheet columns are different!
+                const teamName = getVal(row, 1);       // Column B
+                const courseName = getVal(row, 2);     // Column C
+                const projectTitle = getVal(row, 20);  // Column U
+
+                if (!teamName || !courseName) return;
+
+                const members = [];
+                // Leader (Col G & H = 6 & 7)
+                if (getVal(row, 6) && getVal(row, 7)) members.push({ name: getVal(row, 6), id: getVal(row, 7), isLeader: true });
+                // Member 2 (Col K & L = 10 & 11)
+                if (getVal(row, 10) && getVal(row, 11)) members.push({ name: getVal(row, 10), id: getVal(row, 11), isLeader: false });
+                // Member 3 (Col M & N = 12 & 13)
+                if (getVal(row, 12) && getVal(row, 13)) members.push({ name: getVal(row, 12), id: getVal(row, 13), isLeader: false });
+                // Member 4 (Col O & P = 14 & 15)
+                if (getVal(row, 14) && getVal(row, 15)) members.push({ name: getVal(row, 14), id: getVal(row, 15), isLeader: false });
+                // Member 5 (Col Q & R = 16 & 17)
+                if (getVal(row, 16) && getVal(row, 17)) members.push({ name: getVal(row, 16), id: getVal(row, 17), isLeader: false });
+                // Member 6 (Col S & T = 18 & 19)
+                if (getVal(row, 18) && getVal(row, 19)) members.push({ name: getVal(row, 18), id: getVal(row, 19), isLeader: false });
+
+                if (members.length === 0) return;
+
+                // Group by Course
+                if (!coursesMap[courseName]) coursesMap[courseName] = [];
+                coursesMap[courseName].push({ teamName, projectTitle, members });
+            });
+
+            // Render HTML
+            if (Object.keys(coursesMap).length === 0) {
                 container.innerHTML = '<p style="text-align:center; width:100%;">No teams found.</p>';
                 return;
             }
 
-            data.courses.forEach(course => {
+            for (let cName in coursesMap) {
                 let teamsHTML = '';
-                course.teams.forEach(team => {
+                coursesMap[cName].forEach(team => {
                     let memberRows = '';
-                    team.members.forEach(member => {
-                        if (!member.name || member.name.toLowerCase() === "null" || member.name === "...") return;
-                        const badge = member.isLeader ? '<span class="role-badge role-leader">Leader</span>' : '<span class="role-badge role-member">Member</span>';
-                        memberRows += `<tr><td><div style="font-weight:700;">${member.name}</div><div style="font-size:0.8rem; color:#666;">ID: ${member.id}</div></td><td style="text-align:right;">${badge}</td></tr>`;
+                    team.members.forEach(m => {
+                        const badge = m.isLeader ? '<span class="role-badge role-leader">Leader</span>' : '<span class="role-badge role-member">Member</span>';
+                        memberRows += `<tr><td><div style="font-weight:700;">${m.name}</div><div style="font-size:0.8rem; color:#666;">ID: ${m.id}</div></td><td style="text-align:right;">${badge}</td></tr>`;
                     });
-                    if (memberRows === '') return;
+
                     teamsHTML += `
                         <div class="team-card">
                             <div class="team-header"><h4>${team.teamName}</h4><div class="project-title">${team.projectTitle}</div></div>
@@ -185,16 +135,16 @@
                             </table>
                         </div>`;
                 });
-                if (teamsHTML === '') return;
+
                 container.innerHTML += `
-                    <div class="course-section" style="width:100%;">
-                        <h3 class="course-title">${course.courseName}</h3>
+                    <div class="course-section" style="width:100%; margin-bottom: 50px;">
+                        <h3 class="course-title" style="font-size:1.5rem; color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:10px; margin-bottom:25px; display:inline-block;">${cName}</h3>
                         <div class="team-grid">${teamsHTML}</div>
                     </div>`;
-            });
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', fetchData);
+        document.addEventListener('DOMContentLoaded', fetchTeamsData);
     </script>
 </body>
 </html>
