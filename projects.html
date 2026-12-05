@@ -5,49 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - MIU CSE Project Show</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <style>
-        :root { --primary: #0B3B24; --accent: #D4AF37; --bg: #F4F7F9; --text: #1A1A1A; --card-bg: #FFFFFF; --border: #E2E8F0; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
-        a { text-decoration: none; color: inherit; }
-
-        .navbar { background: var(--primary); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-        .nav-links { display: flex; gap: 20px; }
-        .nav-links a { font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-
-        .container { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
-        .section-header { text-align: center; margin-bottom: 40px; }
-        .section-header h2 { font-size: 2rem; color: var(--primary); font-weight: 900; }
-        .section-header p { color: #666; }
-
-        /* --- SKELETON LOADER ANIMATION --- */
-        @keyframes pulse {
-            0% { background-color: #e2e8f0; }
-            50% { background-color: #cbd5e1; }
-            100% { background-color: #e2e8f0; }
-        }
-        .skeleton-project {
-            background: white; border-radius: 16px; height: 350px;
-            border: 1px solid var(--border); animation: pulse 1.5s infinite ease-in-out;
-        }
-
-        /* --- PROJECT CARDS --- */
-        .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
-        .project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); }
-        .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
-        .project-image { width: 100%; height: 200px; background: #e2e8f0; object-fit: cover; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: bold; }
-        .project-info { padding: 20px; }
-        .project-info h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
-        .project-info .team-name { color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; }
-        .project-info .course-name { color: #666; font-size: 0.85rem; }
-
-        footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; border-top: 5px solid var(--accent); margin-top: auto; }
-        footer h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
-        footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
-
-        @media (max-width: 768px) { .navbar { flex-direction: column; gap: 15px; } .project-grid { grid-template-columns: 1fr; } }
+        @keyframes pulse { 0% { background-color: #e2e8f0; } 50% { background-color: #cbd5e1; } 100% { background-color: #e2e8f0; } }
+        .skeleton-project { background: white; border-radius: 16px; height: 350px; border: 1px solid #E2E8F0; animation: pulse 1.5s infinite; }
     </style>
 </head>
 <body>
@@ -65,7 +26,6 @@
     <div class="container">
         <div class="section-header"><h2>All Projects</h2><p>Explore the innovative work of our students</p></div>
         <div class="project-grid" id="projects-container">
-            <!-- SKELETON LOADER -->
             <div class="skeleton-project"></div>
             <div class="skeleton-project"></div>
             <div class="skeleton-project"></div>
@@ -79,71 +39,70 @@
     </footer>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzHWwWuJaNSfAOULyggVmEfZbKZZ4xql-kW776qm2QSwFaXOEMpW96xt3he0bvgh8WQ2A/exec";
-        const CACHE_KEY = "miu_projects_data_v1";
+        // ⚠️ PUT YOUR GOOGLE SHEET ID HERE
+        const SHEET_ID = "1BXVCdVzzC8xzpnMAz-Oeeo29Tp4ZqpvQhN_RlRyQDQk"; 
+        
+        // ⚠️ PUT YOUR EXACT TAB NAME HERE (Case sensitive)
+        const SHEET_NAME = "MIU CSE Project Show-DB"; 
 
-        async function fetchData() {
-            // 1. CHECK CACHE FIRST (Instant Load)
-            const cachedData = localStorage.getItem(CACHE_KEY);
-            if (cachedData) {
-                try {
-                    renderData(JSON.parse(cachedData));
-                } catch(e) {
-                    localStorage.removeItem(CACHE_KEY);
-                }
-            }
-
-            // 2. FETCH FRESH DATA
-            try {
-                const url = API_URL + "?action=getWebsiteData&_=" + new Date().getTime();
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
-                
-                const text = await response.text();
-                const start = text.indexOf("{");
-                const end = text.lastIndexOf("}");
-                if (start === -1 || end === -1) throw new Error("Invalid format");
-                
-                const jsonText = text.substring(start, end + 1);
-                const data = JSON.parse(jsonText);
-
-                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-                renderData(data);
-
-            } catch (error) {
-                if (!cachedData) {
-                    document.getElementById('projects-container').innerHTML = `<p style='color:red; width:100%; text-align:center;'>Error: ${error.message}</p>`;
-                }
-            }
-        }
-
-        function renderData(data) {
+        function fetchProjectsData() {
             const container = document.getElementById('projects-container');
-            if (!data || !data.success || !data.courses) return;
-
-            container.innerHTML = '';
             
-            if (data.courses.length === 0) {
-                container.innerHTML = '<p style="text-align:center; width:100%;">No projects found.</p>';
-                return;
-            }
+            // Google Visualization API URL
+            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-            data.courses.forEach(course => {
-                course.teams.forEach(team => {
-                    container.innerHTML += `
-                        <div class="project-card">
-                            <div class="project-image">No Image Yet</div>
-                            <div class="project-info">
-                                <div class="team-name">${team.teamName}</div>
-                                <h3>${team.projectTitle}</h3>
-                                <div class="course-name">${course.courseName}</div>
-                            </div>
-                        </div>`;
+            fetch(url)
+                .then(res => res.text())
+                .then(text => {
+                    // Extract JSON from Google's response
+                    const start = text.indexOf("{");
+                    const end = text.lastIndexOf("}");
+                    if (start === -1 || end === -1) throw new Error("Invalid data format");
+                    
+                    const json = JSON.parse(text.substring(start, end + 1));
+                    if (!json.table || !json.table.rows) throw new Error("No data found");
+
+                    renderProjects(json.table.rows);
+                })
+                .catch(error => {
+                    container.innerHTML = `<p style="text-align:center; color:red; width:100%;">Error: ${error.message}. Ensure the sheet is shared publicly.</p>`;
                 });
-            });
         }
 
-        document.addEventListener('DOMContentLoaded', fetchData);
+        function renderProjects(rows) {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = '';
+
+            const getVal = (row, index) => (row.c[index] && row.c[index].v) ? String(row.c[index].v).trim() : "";
+
+            let projectCount = 0;
+
+            rows.forEach(row => {
+                // Adjust indexes based on your sheet
+                const teamName = getVal(row, 1);       // Column B
+                const courseName = getVal(row, 2);     // Column C
+                const projectTitle = getVal(row, 20);  // Column U
+
+                if (!teamName || !courseName) return; // Skip empty rows
+
+                projectCount++;
+                container.innerHTML += `
+                    <div class="project-card">
+                        <div class="project-image">No Image Yet</div>
+                        <div class="project-info">
+                            <div class="team-name">${teamName}</div>
+                            <h3>${projectTitle || "Project Title Not Found"}</h3>
+                            <div class="course-name">${courseName}</div>
+                        </div>
+                    </div>`;
+            });
+
+            if (projectCount === 0) {
+                container.innerHTML = '<p style="text-align:center; width:100%;">No projects found.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchProjectsData);
     </script>
 </body>
 </html>
