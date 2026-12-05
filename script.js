@@ -1,30 +1,12 @@
-// ⚠️ API URL (Currently using a placeholder/fake URL)
+// ⚠️ PASTE YOUR REAL DEPLOYED WEB APP URL HERE
 const API_URL = "https://script.google.com/macros/s/AKfycbzHWwWuJaNSfAOULyggVmEfZbKZZ4xql-kW776qm2QSwFaXOEMpW96xt3he0bvgh8WQ2A/exec";
 const CACHE_KEY = "miu_project_show_data_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
-    startCountdown();
-    fetchData();
+    fetchData(); // Countdown logic is REMOVED from this file. It is handled inside index.html
 });
 
-// --- 1. COUNTDOWN TIMER (For index.html) ---
-function startCountdown() {
-    const countdownEl = document.getElementById("flipdown");
-    if (!countdownEl) return; // Only run on Home page
-
-    // December 8, 2026 at 10:00 AM
-    var countDownDate = new Date(2026, 11, 8, 10, 0, 0).getTime();
-    
-    // Initialize FlipDown (if the library is loaded)
-    if (typeof FlipDown !== 'undefined') {
-        new FlipDown(countDownDate / 1000, 'flipdown', {
-            theme: 'dark',
-            headings: ['Days', 'Hours', 'Minutes', 'Seconds']
-        }).start();
-    }
-}
-
-// --- 2. FETCH DATA (With Caching) ---
+// --- 1. FETCH DATA (With Caching) ---
 async function fetchData() {
     // 1. CHECK CACHE FIRST (Instant Load)
     const cachedData = localStorage.getItem(CACHE_KEY);
@@ -67,7 +49,7 @@ async function fetchData() {
     }
 }
 
-// --- 3. RENDER DATA ---
+// --- 2. RENDER DATA ---
 function renderData(data) {
     if (!data || !data.success) return;
 
