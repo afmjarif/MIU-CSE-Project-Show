@@ -22,6 +22,18 @@
         .section-header h2 { font-size: 2rem; color: var(--primary); font-weight: 900; }
         .section-header p { color: #666; }
 
+        /* --- SKELETON LOADER ANIMATION --- */
+        @keyframes pulse {
+            0% { background-color: #e2e8f0; }
+            50% { background-color: #cbd5e1; }
+            100% { background-color: #e2e8f0; }
+        }
+        .skeleton-project {
+            background: white; border-radius: 16px; height: 350px;
+            border: 1px solid var(--border); animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        /* --- PROJECT CARDS --- */
         .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
         .project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); }
         .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
@@ -40,7 +52,6 @@
 </head>
 <body>
     <nav class="navbar">
-        <!-- Hyperlink added here -->
         <a href="https://afmjarif.github.io/MIU-CSE-Project-Show/" class="nav-brand">MIU CSE Project Show</a>
         <div class="nav-links">
             <a href="index.html">Home</a>
@@ -54,7 +65,10 @@
     <div class="container">
         <div class="section-header"><h2>All Projects</h2><p>Explore the innovative work of our students</p></div>
         <div class="project-grid" id="projects-container">
-            <p style="text-align:center; width:100%; color:#666;">Loading projects data from database...</p>
+            <!-- SKELETON LOADER -->
+            <div class="skeleton-project"></div>
+            <div class="skeleton-project"></div>
+            <div class="skeleton-project"></div>
         </div>
     </div>
 
@@ -65,28 +79,55 @@
     </footer>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbw42LJvACj5KsX5m--LMnmvqmOhfcPzQzbwoi061qm8QmsNwL9_tEzH1FntsPDxWiTIVQ/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbydiqI5HMiq2e3fdjSnPglbcAVHYMqf-3S4UWgDSW5m1XX8LGCIw6jGJXoBX0AnwpeDDw/exec";
+        const CACHE_KEY = "miu_projects_data_v1";
+
         async function fetchData() {
+            // 1. CHECK CACHE FIRST (Instant Load)
+            const cachedData = localStorage.getItem(CACHE_KEY);
+            if (cachedData) {
+                try {
+                    renderData(JSON.parse(cachedData));
+                } catch(e) {
+                    localStorage.removeItem(CACHE_KEY);
+                }
+            }
+
+            // 2. FETCH FRESH DATA
             try {
                 const url = API_URL + "?action=getWebsiteData&_=" + new Date().getTime();
                 const response = await fetch(url);
                 if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+                
                 const text = await response.text();
                 const start = text.indexOf("{");
                 const end = text.lastIndexOf("}");
-                if (start === -1 || end === -1) throw new Error("Invalid data format received from API.");
+                if (start === -1 || end === -1) throw new Error("Invalid format");
+                
                 const jsonText = text.substring(start, end + 1);
                 const data = JSON.parse(jsonText);
+
+                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
                 renderData(data);
+
             } catch (error) {
-                document.getElementById('projects-container').innerHTML = `<p style='color:red; text-align:center; width:100%;'>Error: ${error.message}</p>`;
+                if (!cachedData) {
+                    document.getElementById('projects-container').innerHTML = `<p style='color:red; width:100%; text-align:center;'>Error: ${error.message}</p>`;
+                }
             }
         }
+
         function renderData(data) {
             const container = document.getElementById('projects-container');
-            if (!data || !data.success || !data.courses) { container.innerHTML = "<p style='color:red; text-align:center; width:100%;'>Error: Invalid data.</p>"; return; }
+            if (!data || !data.success || !data.courses) return;
+
             container.innerHTML = '';
-            if (data.courses.length === 0) { container.innerHTML = '<p style="text-align:center; width:100%;">No projects found.</p>'; return; }
+            
+            if (data.courses.length === 0) {
+                container.innerHTML = '<p style="text-align:center; width:100%;">No projects found.</p>';
+                return;
+            }
+
             data.courses.forEach(course => {
                 course.teams.forEach(team => {
                     container.innerHTML += `
@@ -101,6 +142,7 @@
                 });
             });
         }
+
         document.addEventListener('DOMContentLoaded', fetchData);
     </script>
 </body>
