@@ -3,10 +3,11 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzHWwWuJaNSfAOULyggVmEf
 const CACHE_KEY = "miu_project_show_data_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
-    fetchData(); // Countdown logic is REMOVED from this file. It is handled inside index.html
+    // ONLY fetch data. The clock is handled entirely in index.html.
+    fetchData(); 
 });
 
-// --- 1. FETCH DATA (With Caching) ---
+// --- FETCH DATA (With Caching) ---
 async function fetchData() {
     // 1. CHECK CACHE FIRST (Instant Load)
     const cachedData = localStorage.getItem(CACHE_KEY);
@@ -49,7 +50,7 @@ async function fetchData() {
     }
 }
 
-// --- 2. RENDER DATA ---
+// --- RENDER DATA ---
 function renderData(data) {
     if (!data || !data.success) return;
 
