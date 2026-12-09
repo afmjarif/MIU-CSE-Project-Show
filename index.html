@@ -20,118 +20,47 @@
             background: linear-gradient(135deg, #0B3B24 0%, #145A38 100%);
         }
         
-        .hero-logo-left {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            height: 80px;
-            object-fit: contain;
-        }
+        .hero-logo-left { position: absolute; top: 20px; left: 20px; height: 80px; object-fit: contain; }
 
         .hero-logo-right-group {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 12px;
-            background: white;
-            padding: 8px 15px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            align-items: center;
+            position: absolute; top: 20px; right: 20px; display: flex; gap: 12px;
+            background: white; padding: 8px 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); align-items: center;
         }
-        .hero-logo-right-group img {
-            height: 80px;
-            object-fit: contain;
-        }
+        .hero-logo-right-group img { height: 80px; object-fit: contain; }
 
-        /* --- ORIGINAL GOLD TEXT --- */
         .hero h1 {
-            color: var(--accent); /* Gold */
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: var(--accent); font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
         
-        .hero .subtitle {
-            color: #ADD8E6; 
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 30px;
-            font-weight: 600;
-        }
+        .hero .subtitle { color: #ADD8E6; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; font-weight: 600; }
 
-        .event-date-text {
-            font-size: 1.2rem;
-            color: #00BFFF; 
-            margin-top: 15px;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
+        .event-date-text { font-size: 1.2rem; color: #00BFFF; margin-top: 15px; margin-bottom: 30px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; }
 
-        /* FlipDown Container Centered */
-        .flipdown {
-            margin: 0 auto 40px auto;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+        .flipdown { margin: 0 auto 40px auto; width: 100%; display: flex; justify-content: center; align-items: center; }
+        .flipdown.flipdown__theme-dark .rotor-group-heading { color: #87CEEB; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .flipdown.flipdown__theme-dark .rotor-group { margin-right: 15px; }
+        .flipdown .rotor { width: 60px; height: 80px; font-size: 3rem; }
 
-        .flipdown.flipdown__theme-dark .rotor-group-heading {
-            color: #87CEEB; 
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-        
-        .flipdown.flipdown__theme-dark .rotor-group {
-            margin-right: 15px;
-        }
-        
-        .flipdown .rotor {
-            width: 60px;
-            height: 80px;
-            font-size: 3rem;
-        }
-
-        /* --- TEACHER & HALL OF FAME STYLES --- */
-        .teacher-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            max-width: 1100px;
-            margin: 0 auto 50px auto;
-        }
-        .teacher-card { padding: 30px 20px; text-align: center; }
-        .teacher-card img {
-            width: 150px; height: 150px; border-radius: 50%;
-            object-fit: cover; border: 4px solid var(--accent); margin-bottom: 20px;
-        }
+        /* --- TEACHERS --- */
+        .teacher-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1100px; margin: 0 auto 50px auto; }
+        .teacher-card { padding: 30px 20px; text-align: center; background: white; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-top: 4px solid var(--accent); }
+        .teacher-card img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); margin-bottom: 20px; }
         .teacher-card h3 { font-size: 1.3rem; color: var(--primary); }
         .teacher-card .deg { font-size: 0.95rem; color: #666; margin-bottom: 5px; }
         .teacher-card .course { font-size: 1rem; color: var(--accent); font-weight: 700; }
         
-        .course-list-container {
-            display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto;
-        }
+        /* --- COURSE LINKS --- */
+        .course-list-container { display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto; }
         .course-link-card {
             background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
             padding: 20px 25px; display: flex; justify-content: space-between; align-items: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s; text-decoration: none; color: var(--text);
         }
-        .course-link-card:hover {
-            border-color: var(--accent); transform: translateX(10px); box-shadow: 0 8px 20px rgba(212,175,55,0.15);
-        }
+        .course-link-card:hover { border-color: var(--accent); transform: translateX(10px); box-shadow: 0 8px 20px rgba(212,175,55,0.15); }
         .course-link-card h4 { color: var(--primary); font-size: 1.2rem; margin: 0; }
         .course-link-card .arrow { color: var(--accent); font-size: 1.5rem; font-weight: 900; }
 
-        /* Responsive */
         @media (max-width: 992px) { .teacher-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
             .hero { padding-top: 160px; }
@@ -141,6 +70,7 @@
             .teacher-grid { grid-template-columns: 1fr; }
             .flipdown .rotor { width: 40px; height: 55px; font-size: 2rem; }
             .hero h1 { font-size: 2.2rem; }
+            .result-grid { flex-direction: column; align-items: center; }
         }
     </style>
 </head>
@@ -169,7 +99,6 @@
         
         <div class="event-date-text">📅 Event Date: 8 December 2026</div>
         
-        <!-- SINGLE FLIP CLOCK CONTAINER -->
         <div id="flipdown" class="flipdown"></div>
     </div>
 
@@ -229,57 +158,125 @@
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Natural Language Processing</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>Null Terminators</h4><p>Improving Named Entity Recognition for Bangla Regional Dialects: A Cross-Dialect Generalization and Adaptation Study</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>Connection Error</h4><p>Comparative Analysis of the Contribution of Prompt Components to LLM-Based AL Assistant Performance</p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <!-- ADD CHAMPION IMAGE LINK BELOW -->
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Null Terminators">
+                        <div class="info"><h4>Null Terminators</h4><p>Improving Named Entity Recognition for Bangla Regional Dialects: A Cross-Dialect Generalization and Adaptation Study</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <!-- ADD RUNNER UP IMAGE LINK BELOW -->
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Connection Error">
+                        <div class="info"><h4>Connection Error</h4><p>Comparative Analysis of the Contribution of Prompt Components to LLM-Based AL Assistant Performance</p></div>
+                    </div>
                 </div>
             </div>
-                <!-- 2. Microprocessors and Embedded Systems -->
+            
+            <!-- 2. Microprocessors and Embedded Systems -->
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Microprocessors, Microcontrollers and Embedded Systems</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>Root@Accumulator</h4><p>DuoDrive</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>3 Idiots</h4><p>Smart Solar Irrigation System </p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Root@Accumulator">
+                        <div class="info"><h4>Root@Accumulator</h4><p>DuoDrive</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="3 Idiots">
+                        <div class="info"><h4>3 Idiots</h4><p>Smart Solar Irrigation System </p></div>
+                    </div>
                 </div>
             </div>
-                 <!-- 3. Internet and Web Programming -->
+
+            <!-- 3. Internet and Web Programming -->
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Internet and Web Programming</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>TriBytes</h4><p>Live Code and Architecture Visualizer</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>Root@MIU</h4><p>Miu shuttle</p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="TriBytes">
+                        <div class="info"><h4>TriBytes</h4><p>Live Code and Architecture Visualizer</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Root@MIU">
+                        <div class="info"><h4>Root@MIU</h4><p>Miu shuttle</p></div>
+                    </div>
                 </div>
             </div>
-                <!-- 4. Systems Analysis and Design -->
+
+            <!-- 4. Systems Analysis and Design -->
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Systems Analysis and Design</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>Shuffer Build</h4><p>AI Gym Trainer & Lifestyle App</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>Cipher</h4><p>Animal Rescue & Rehabilitation Coordination System </p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Shuffer Build">
+                        <div class="info"><h4>Shuffer Build</h4><p>AI Gym Trainer & Lifestyle App</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Cipher">
+                        <div class="info"><h4>Cipher</h4><p>Animal Rescue & Rehabilitation Coordination System </p></div>
+                    </div>
                 </div>
             </div>
-                <!-- 5. Database Management Systems -->
+
+            <!-- 5. Database Management Systems -->
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Database Management Systems</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>Internova</h4><p>Student skills and internship management system</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">1st RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>White-Box</h4><p>University Complaint & Feedback Management System</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">2nd RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>Team-7</h4><p>Blood Bank management system </p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Internova">
+                        <div class="info"><h4>Internova</h4><p>Student skills and internship management system</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">1st RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="White-Box">
+                        <div class="info"><h4>White-Box</h4><p>University Complaint & Feedback Management System</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">2nd RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Team-7">
+                        <div class="info"><h4>Team-7</h4><p>Blood Bank management system </p></div>
+                    </div>
                 </div>
             </div>
-                <!-- 6. Digital Logic Design -->
+
+            <!-- 6. Digital Logic Design -->
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Digital Logic Design</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>Al-Khwarizmi</h4><p>4 Bit Alu</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>Al-Jazari Locksmith</h4><p>Binary Code Lock System </p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Al-Khwarizmi">
+                        <div class="info"><h4>Al-Khwarizmi</h4><p>4 Bit Alu</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Al-Jazari Locksmith">
+                        <div class="info"><h4>Al-Jazari Locksmith</h4><p>Binary Code Lock System </p></div>
+                    </div>
                 </div>
             </div>
+
             <!-- 7. Object-Oriented Programming -->
             <div class="course-result-section" style="margin-bottom: 50px;">
                 <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 15px; text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%);">Object-Oriented Programming</h3>
                 <div class="result-grid">
-                    <div class="result-card"><span class="badge champion">CHAMPION</span><div class="project-image">Result Pending</div><div class="info"><h4>Team Orion</h4><p>Electricity Billing System</p></div></div>
-                    <div class="result-card"><span class="badge runnerup">RUNNER UP</span><div class="project-image">Result Pending</div><div class="info"><h4>Mayer Dowa</h4><p>Ghat Paar</p></div></div>
+                    <div class="result-card">
+                        <span class="badge champion">CHAMPION</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Team Orion">
+                        <div class="info"><h4>Team Orion</h4><p>Electricity Billing System</p></div>
+                    </div>
+                    <div class="result-card">
+                        <span class="badge runnerup">RUNNER UP</span>
+                        <img src="YOUR_IMAGE_URL_HERE" class="project-image" alt="Mayer Dowa">
+                        <div class="info"><h4>Mayer Dowa</h4><p>Ghat Paar</p></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -304,16 +301,11 @@
         <p>© 2026 MIU CSE Club. All rights reserved.</p>
     </footer>
 
-    <!-- 1. LOAD DATA SCRIPT (script.js) -->
     <script src="script.js"></script>
 
-    <!-- 2. INITIALIZE CLOCK (Runs exactly ONCE) -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // December 8, 2026
             var countDownDate = new Date(2026, 11, 8, 10, 0, 0).getTime();
-            
-            // Check if the element exists before starting
             if (document.getElementById('flipdown')) {
                 new FlipDown(countDownDate / 1000, 'flipdown', {
                     theme: 'dark',
