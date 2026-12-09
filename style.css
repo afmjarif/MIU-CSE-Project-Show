@@ -28,107 +28,29 @@ a { text-decoration: none; color: inherit; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
 /* =========================================
-   HERO SECTION (Centered Text)
+   HERO SECTION
    ========================================= */
-.hero {
-    position: relative;
-    padding-top: 100px;
-    padding-bottom: 60px;
-    background: linear-gradient(135deg, #0B3B24 0%, #145A38 100%);
-    text-align: center; /* THIS CENTERS THE TITLE AND DATE */
-}
-
-.hero-logo-left { 
-    position: absolute; 
-    top: 20px; 
-    left: 20px; 
-    height: 80px; 
-    object-fit: contain; 
-}
-
-.hero-logo-right-group {
-    position: absolute; 
-    top: 20px; 
-    right: 20px; 
-    display: flex; 
-    gap: 12px;
-    background: white; 
-    padding: 8px 15px; 
-    border-radius: 12px; 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
-    align-items: center;
-}
+.hero { position: relative; padding-top: 100px; padding-bottom: 60px; background: linear-gradient(135deg, #0B3B24 0%, #145A38 100%); text-align: center; }
+.hero-logo-left { position: absolute; top: 20px; left: 20px; height: 80px; object-fit: contain; }
+.hero-logo-right-group { position: absolute; top: 20px; right: 20px; display: flex; gap: 12px; background: white; padding: 8px 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); align-items: center; }
 .hero-logo-right-group img { height: 80px; object-fit: contain; }
-
-.hero h1 {
-    color: var(--accent); 
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem; 
-    margin-bottom: 10px; 
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-}
-
-.hero .subtitle { 
-    color: #ADD8E6; 
-    font-size: 1.2rem; 
-    text-transform: uppercase; 
-    letter-spacing: 2px; 
-    margin-bottom: 30px; 
-    font-weight: 600; 
-}
-
-.event-date-text { 
-    font-size: 1.2rem; 
-    color: #00BFFF; 
-    margin-top: 15px; 
-    margin-bottom: 30px; 
-    letter-spacing: 2px; 
-    font-weight: 700; 
-    text-transform: uppercase; 
-}
+.hero h1 { color: var(--accent); font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.hero .subtitle { color: #ADD8E6; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; font-weight: 600; }
+.event-date-text { font-size: 1.2rem; color: #00BFFF; margin-top: 15px; margin-bottom: 30px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; }
 
 /* =========================================
    FLIP CLOCK
    ========================================= */
-.flipdown { 
-    margin: 0 auto 40px auto; 
-    width: 100%; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-}
-.flipdown.flipdown__theme-dark .rotor-group-heading { 
-    color: #87CEEB; 
-    font-family: 'Inter', sans-serif; 
-    font-weight: 700; 
-    letter-spacing: 2px; 
-    text-transform: uppercase; 
-}
+.flipdown { margin: 0 auto 40px auto; width: 100%; display: flex; justify-content: center; align-items: center; }
+.flipdown.flipdown__theme-dark .rotor-group-heading { color: #87CEEB; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .flipdown.flipdown__theme-dark .rotor-group { margin-right: 15px; }
 .flipdown .rotor { width: 60px; height: 80px; font-size: 3rem; }
 
 /* =========================================
    DASHBOARD (The Stats Box)
    ========================================= */
-.dashboard {
-    display: flex; 
-    justify-content: center; 
-    gap: 20px;
-    padding: 30px 20px; 
-    background: var(--card-bg); 
-    margin: -40px auto 40px; 
-    border-radius: 20px; 
-    max-width: 1000px;
-    box-shadow: 0 15px 35px rgba(11,59,36,0.1);
-    position: relative; 
-    z-index: 10;
-}
-.stat-box { 
-    text-align: center; 
-    flex: 1; 
-    padding: 10px; 
-    border-right: 1px solid var(--border); 
-}
+.dashboard { display: flex; justify-content: center; gap: 20px; padding: 30px 20px; background: var(--card-bg); margin: -40px auto 40px; border-radius: 20px; max-width: 1000px; box-shadow: 0 15px 35px rgba(11,59,36,0.1); position: relative; z-index: 10; }
+.stat-box { text-align: center; flex: 1; padding: 10px; border-right: 1px solid var(--border); }
 .stat-box:last-child { border-right: none; }
 .stat-box h2 { color: var(--primary); font-size: 2.5rem; font-weight: 900; margin-bottom: 5px; }
 .stat-box p { color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
@@ -154,23 +76,12 @@ a { text-decoration: none; color: inherit; }
 /* =========================================
    PROJECT & HALL OF FAME IMAGES
    ========================================= */
-.project-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover; 
-    background: #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #94a3b8;
-    font-weight: bold;
-    font-size: 1rem;
-}
+.project-image { width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: bold; font-size: 1rem; }
 
 /* =========================================
    PROJECTS PAGE GRID
    ========================================= */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; width: 100%; }
 .project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); display: flex; flex-direction: column; }
 .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
 .project-info { padding: 20px; flex-grow: 1; }
@@ -179,36 +90,38 @@ a { text-decoration: none; color: inherit; }
 .project-info .course-name { color: #666; font-size: 0.85rem; }
 
 /* =========================================
+   TEAMS PAGE GRID & CARDS
+   ========================================= */
+.course-section { margin-bottom: 50px; width: 100%; }
+.course-title { font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; width: 100%; }
+.team-card { background: white; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; }
+.team-header { background: var(--primary); color: white; padding: 15px 20px; }
+.team-header h4 { font-size: 1.1rem; margin-bottom: 5px; }
+.team-header .project-title { font-size: 0.85rem; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+.participant-table { width: 100%; border-collapse: collapse; flex-grow: 1; }
+.participant-table th { background: #F8FAFC; font-size: 0.75rem; text-transform: uppercase; color: #666; padding: 10px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+.participant-table td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.role-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+.role-leader { background: #FEF3C7; color: #92400E; }
+.role-member { background: #E0E7FF; color: #3730A3; }
+
+/* =========================================
+   ALBUM PAGE GRID
+   ========================================= */
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; width: 100%; }
+.album-item { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.3s; background: white; }
+.album-item:hover { transform: scale(1.02); }
+.album-item img { width: 100%; height: 250px; object-fit: cover; display: block; }
+
+/* =========================================
    HALL OF FAME CARDS
    ========================================= */
 .result-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
-.result-card { 
-    background: white; 
-    width: 320px; 
-    border-radius: 16px; 
-    overflow: hidden; 
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
-    position: relative; 
-    text-align: left; 
-    display: flex;
-    flex-direction: column;
-}
-.result-card .badge { 
-    position: absolute; 
-    top: 15px; 
-    right: 15px; 
-    padding: 8px 15px; 
-    border-radius: 20px; 
-    font-weight: 900; 
-    font-size: 0.8rem; 
-    color: white; 
-    z-index: 2; 
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
+.result-card { background: white; width: 320px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; text-align: left; display: flex; flex-direction: column; }
+.result-card .badge { position: absolute; top: 15px; right: 15px; padding: 8px 15px; border-radius: 20px; font-weight: 900; font-size: 0.8rem; color: white; z-index: 2; text-transform: uppercase; letter-spacing: 1px; }
 .badge.champion { background: #F59E0B; } 
 .badge.runnerup { background: #64748B; } 
-
 .result-card .info { padding: 20px; flex-grow: 1; }
 .result-card .info h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
 .result-card .info p { color: #555; font-size: 0.9rem; line-height: 1.4; }
@@ -217,11 +130,7 @@ a { text-decoration: none; color: inherit; }
    COURSE LINKS
    ========================================= */
 .course-list-container { display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto; }
-.course-link-card {
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-    padding: 20px 25px; display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s; text-decoration: none; color: var(--text);
-}
+.course-link-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s; text-decoration: none; color: var(--text); }
 .course-link-card:hover { border-color: var(--accent); transform: translateX(10px); box-shadow: 0 8px 20px rgba(212,175,55,0.15); }
 .course-link-card h4 { color: var(--primary); font-size: 1.2rem; margin: 0; }
 .course-link-card .arrow { color: var(--accent); font-size: 1.5rem; font-weight: 900; }
@@ -229,18 +138,8 @@ a { text-decoration: none; color: inherit; }
 /* =========================================
    SKELETON LOADER
    ========================================= */
-@keyframes pulse { 
-    0% { background-color: #e2e8f0; } 
-    50% { background-color: #cbd5e1; } 
-    100% { background-color: #e2e8f0; } 
-}
-.skeleton-project { 
-    background: white; 
-    border-radius: 16px; 
-    height: 350px; 
-    border: 1px solid var(--border); 
-    animation: pulse 1.5s infinite; 
-}
+@keyframes pulse { 0% { background-color: #e2e8f0; } 50% { background-color: #cbd5e1; } 100% { background-color: #e2e8f0; } }
+.skeleton-project { background: white; border-radius: 16px; height: 350px; border: 1px solid var(--border); animation: pulse 1.5s infinite; }
 
 /* =========================================
    FOOTER
