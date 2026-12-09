@@ -28,6 +28,32 @@ a { text-decoration: none; color: inherit; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
 /* =========================================
+   DASHBOARD (The Stats Box)
+   ========================================= */
+.dashboard {
+    display: flex; 
+    justify-content: center; 
+    gap: 20px;
+    padding: 30px 20px; 
+    background: var(--card-bg); 
+    margin: -40px auto 40px; 
+    border-radius: 20px; 
+    max-width: 1000px;
+    box-shadow: 0 15px 35px rgba(11,59,36,0.1);
+    position: relative; 
+    z-index: 10;
+}
+.stat-box { 
+    text-align: center; 
+    flex: 1; 
+    padding: 10px; 
+    border-right: 1px solid var(--border); 
+}
+.stat-box:last-child { border-right: none; }
+.stat-box h2 { color: var(--primary); font-size: 2.5rem; font-weight: 900; margin-bottom: 5px; }
+.stat-box p { color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+
+/* =========================================
    PAGE LAYOUT & SECTIONS
    ========================================= */
 .container { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
@@ -41,7 +67,7 @@ a { text-decoration: none; color: inherit; }
 .project-image {
     width: 100%;
     height: 200px;
-    object-fit: cover; /* Ensures images don't stretch */
+    object-fit: cover; 
     background: #e2e8f0;
     display: flex;
     align-items: center;
@@ -90,8 +116,8 @@ a { text-decoration: none; color: inherit; }
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-.badge.champion { background: #F59E0B; } /* Gold/Orange for Champion */
-.badge.runnerup { background: #64748B; } /* Grey/Slate for Runner Up */
+.badge.champion { background: #F59E0B; } 
+.badge.runnerup { background: #64748B; } 
 
 .result-card .info { padding: 20px; flex-grow: 1; }
 .result-card .info h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
@@ -119,3 +145,17 @@ a { text-decoration: none; color: inherit; }
 footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; border-top: 5px solid var(--accent); margin-top: auto; }
 footer h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
 footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 992px) { 
+    .teacher-grid { grid-template-columns: repeat(2, 1fr); } 
+}
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 15px; }
+    .dashboard { flex-direction: column; gap: 10px; margin: -30px 15px 30px; }
+    .stat-box { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+    .stat-box:last-child { border-bottom: none; }
+    .result-grid { flex-direction: column; align-items: center; }
+}
