@@ -55,9 +55,9 @@ a { text-decoration: none; color: inherit; }
    PROJECTS PAGE GRID
    ========================================= */
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
-.project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); }
+.project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); display: flex; flex-direction: column; }
 .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
-.project-info { padding: 20px; }
+.project-info { padding: 20px; flex-grow: 1; }
 .project-info h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
 .project-info .team-name { color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; }
 .project-info .course-name { color: #666; font-size: 0.85rem; }
@@ -66,19 +66,52 @@ a { text-decoration: none; color: inherit; }
    HALL OF FAME CARDS
    ========================================= */
 .result-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
-.result-card { background: white; width: 320px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; text-align: left; }
-.result-card .badge { position: absolute; top: 15px; right: 15px; padding: 8px 15px; border-radius: 20px; font-weight: 900; font-size: 0.8rem; color: white; z-index: 2; }
-.badge.champion { background: #F59E0B; }
-.badge.runnerup { background: #64748B; }
-.result-card .info { padding: 20px; }
+.result-card { 
+    background: white; 
+    width: 320px; 
+    border-radius: 16px; 
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    position: relative; 
+    text-align: left; 
+    display: flex;
+    flex-direction: column;
+}
+.result-card .badge { 
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    padding: 8px 15px; 
+    border-radius: 20px; 
+    font-weight: 900; 
+    font-size: 0.8rem; 
+    color: white; 
+    z-index: 2; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.badge.champion { background: #F59E0B; } /* Gold/Orange for Champion */
+.badge.runnerup { background: #64748B; } /* Grey/Slate for Runner Up */
+
+.result-card .info { padding: 20px; flex-grow: 1; }
 .result-card .info h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
-.result-card .info p { color: #555; font-size: 0.9rem; }
+.result-card .info p { color: #555; font-size: 0.9rem; line-height: 1.4; }
 
 /* =========================================
-   SKELETON LOADER
+   SKELETON LOADER (For Projects & Teams)
    ========================================= */
-@keyframes pulse { 0% { background-color: #e2e8f0; } 50% { background-color: #cbd5e1; } 100% { background-color: #e2e8f0; } }
-.skeleton-project { background: white; border-radius: 16px; height: 350px; border: 1px solid var(--border); animation: pulse 1.5s infinite; }
+@keyframes pulse { 
+    0% { background-color: #e2e8f0; } 
+    50% { background-color: #cbd5e1; } 
+    100% { background-color: #e2e8f0; } 
+}
+.skeleton-project { 
+    background: white; 
+    border-radius: 16px; 
+    height: 350px; 
+    border: 1px solid var(--border); 
+    animation: pulse 1.5s infinite; 
+}
 
 /* =========================================
    FOOTER
