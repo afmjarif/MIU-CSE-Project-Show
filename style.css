@@ -28,6 +28,86 @@ a { text-decoration: none; color: inherit; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
 /* =========================================
+   HERO SECTION (Centered Text)
+   ========================================= */
+.hero {
+    position: relative;
+    padding-top: 100px;
+    padding-bottom: 60px;
+    background: linear-gradient(135deg, #0B3B24 0%, #145A38 100%);
+    text-align: center; /* THIS CENTERS THE TITLE AND DATE */
+}
+
+.hero-logo-left { 
+    position: absolute; 
+    top: 20px; 
+    left: 20px; 
+    height: 80px; 
+    object-fit: contain; 
+}
+
+.hero-logo-right-group {
+    position: absolute; 
+    top: 20px; 
+    right: 20px; 
+    display: flex; 
+    gap: 12px;
+    background: white; 
+    padding: 8px 15px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    align-items: center;
+}
+.hero-logo-right-group img { height: 80px; object-fit: contain; }
+
+.hero h1 {
+    color: var(--accent); 
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; 
+    margin-bottom: 10px; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero .subtitle { 
+    color: #ADD8E6; 
+    font-size: 1.2rem; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    margin-bottom: 30px; 
+    font-weight: 600; 
+}
+
+.event-date-text { 
+    font-size: 1.2rem; 
+    color: #00BFFF; 
+    margin-top: 15px; 
+    margin-bottom: 30px; 
+    letter-spacing: 2px; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+}
+
+/* =========================================
+   FLIP CLOCK
+   ========================================= */
+.flipdown { 
+    margin: 0 auto 40px auto; 
+    width: 100%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+.flipdown.flipdown__theme-dark .rotor-group-heading { 
+    color: #87CEEB; 
+    font-family: 'Inter', sans-serif; 
+    font-weight: 700; 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+}
+.flipdown.flipdown__theme-dark .rotor-group { margin-right: 15px; }
+.flipdown .rotor { width: 60px; height: 80px; font-size: 3rem; }
+
+/* =========================================
    DASHBOARD (The Stats Box)
    ========================================= */
 .dashboard {
@@ -60,6 +140,16 @@ a { text-decoration: none; color: inherit; }
 .section-header { text-align: center; margin-bottom: 40px; }
 .section-header h2 { font-size: 2rem; color: var(--primary); font-weight: 900; }
 .section-header p { color: #666; }
+
+/* =========================================
+   TEACHERS
+   ========================================= */
+.teacher-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1100px; margin: 0 auto 50px auto; }
+.teacher-card { padding: 30px 20px; text-align: center; background: white; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-top: 4px solid var(--accent); }
+.teacher-card img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); margin-bottom: 20px; }
+.teacher-card h3 { font-size: 1.3rem; color: var(--primary); }
+.teacher-card .deg { font-size: 0.95rem; color: #666; margin-bottom: 5px; }
+.teacher-card .course { font-size: 1rem; color: var(--accent); font-weight: 700; }
 
 /* =========================================
    PROJECT & HALL OF FAME IMAGES
@@ -124,7 +214,20 @@ a { text-decoration: none; color: inherit; }
 .result-card .info p { color: #555; font-size: 0.9rem; line-height: 1.4; }
 
 /* =========================================
-   SKELETON LOADER (For Projects & Teams)
+   COURSE LINKS
+   ========================================= */
+.course-list-container { display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto; }
+.course-link-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 25px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: 0.3s; text-decoration: none; color: var(--text);
+}
+.course-link-card:hover { border-color: var(--accent); transform: translateX(10px); box-shadow: 0 8px 20px rgba(212,175,55,0.15); }
+.course-link-card h4 { color: var(--primary); font-size: 1.2rem; margin: 0; }
+.course-link-card .arrow { color: var(--accent); font-size: 1.5rem; font-weight: 900; }
+
+/* =========================================
+   SKELETON LOADER
    ========================================= */
 @keyframes pulse { 
     0% { background-color: #e2e8f0; } 
@@ -158,4 +261,10 @@ footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
     .stat-box { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
     .stat-box:last-child { border-bottom: none; }
     .result-grid { flex-direction: column; align-items: center; }
+    .hero { padding-top: 160px; }
+    .hero-logo-left { height: 60px; top: 15px; left: 15px; }
+    .hero-logo-right-group { top: 80px; right: 15px; padding: 6px 10px; gap: 8px; }
+    .hero-logo-right-group img { height: 50px; }
+    .flipdown .rotor { width: 40px; height: 55px; font-size: 2rem; }
+    .hero h1 { font-size: 2.2rem; }
 }
