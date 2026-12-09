@@ -79,16 +79,15 @@
 
                 if (!teamName || !courseName) return; 
 
-                // 🔥 GOOGLE DRIVE LINK CONVERTER
-                // Converts standard Drive links to direct image links
+                // 🔥 GOOGLE DRIVE THUMBNAIL CONVERTER
                 if (projectImageUrl.includes("drive.google.com")) {
                     const match = projectImageUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
                     if (match && match[1]) {
-                        projectImageUrl = `https://drive.google.com/uc?export=view&id=${match[1]}`;
+                        // Uses the thumbnail API which bypasses Google's blocking
+                        projectImageUrl = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
                     }
                 }
 
-                // If there's an image URL, show it. Otherwise, show the grey placeholder.
                 const imageHTML = projectImageUrl 
                     ? `<img src="${projectImageUrl}" class="project-image" alt="${projectTitle}">` 
                     : `<div class="project-image">No Image Yet</div>`;
