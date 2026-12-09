@@ -74,10 +74,19 @@
                 const courseName = getVal(row, 2);     // Column C
                 const projectTitle = getVal(row, 20);  // Column U
                 
-                // ⚠️ IMPORTANT: Change '32' to the column number of your new Image column
-                const projectImageUrl = getVal(row, 32); 
+                // Column AG (Index 32) is the Image Link
+                let projectImageUrl = getVal(row, 32); 
 
                 if (!teamName || !courseName) return; 
+
+                // 🔥 GOOGLE DRIVE LINK CONVERTER
+                // Converts standard Drive links to direct image links
+                if (projectImageUrl.includes("drive.google.com")) {
+                    const match = projectImageUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                    if (match && match[1]) {
+                        projectImageUrl = `https://drive.google.com/uc?export=view&id=${match[1]}`;
+                    }
+                }
 
                 // If there's an image URL, show it. Otherwise, show the grey placeholder.
                 const imageHTML = projectImageUrl 
