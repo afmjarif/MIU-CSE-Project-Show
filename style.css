@@ -28,30 +28,6 @@ a { text-decoration: none; color: inherit; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
 /* =========================================
-   HERO SECTION (Home Page)
-   ========================================= */
-.hero {
-    background: linear-gradient(135deg, #0B3B24 0%, #145A38 100%);
-    color: white; padding: 60px 20px 100px; text-align: center;
-    border-bottom: 5px solid var(--accent);
-}
-.hero-logos { display: flex; justify-content: center; align-items: center; gap: 30px; margin-bottom: 30px; }
-.hero-logos img { height: 70px; background: white; padding: 5px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-.hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); margin-bottom: 10px; }
-.hero p.subtitle { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; }
-
-/* Dashboard Stats */
-.dashboard {
-    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
-    background: var(--card-bg); margin: -40px auto 40px; padding: 30px;
-    border-radius: 20px; max-width: 1000px; box-shadow: 0 15px 35px rgba(11,59,36,0.1); position: relative; z-index: 10;
-}
-.stat-box { text-align: center; flex: 1; min-width: 150px; border-right: 1px solid var(--border); }
-.stat-box:last-child { border-right: none; }
-.stat-box h2 { color: var(--primary); font-size: 2.5rem; font-weight: 900; }
-.stat-box p { color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
-
-/* =========================================
    PAGE LAYOUT & SECTIONS
    ========================================= */
 .container { flex: 1; max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%; }
@@ -60,84 +36,53 @@ a { text-decoration: none; color: inherit; }
 .section-header p { color: #666; }
 
 /* =========================================
-   TEACHERS & HALL OF FAME
+   PROJECT & HALL OF FAME IMAGES
    ========================================= */
-.teacher-grid, .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 50px; }
-.teacher-card, .result-card { background: white; border-radius: 16px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.05); border-top: 4px solid var(--accent); padding: 20px; }
-.teacher-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 15px; }
-.teacher-card h3 { color: var(--primary); font-size: 1.1rem; }
-.teacher-card .course { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-top: 10px; }
-
-/* Hall of Fame Cards */
-.result-card { padding: 0; overflow: hidden; text-align: left; position: relative; }
-.result-card .badge { position: absolute; top: 15px; right: 15px; padding: 5px 15px; border-radius: 20px; font-weight: 900; font-size: 0.8rem; color: white; }
-.badge.champion { background: #F59E0B; }
-.badge.runnerup { background: #64748B; }
-.result-card img { width: 100%; height: 180px; object-fit: cover; background: #e2e8f0; }
-.result-card .info { padding: 20px; }
-.result-card .info h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
+.project-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Ensures images don't stretch */
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-weight: bold;
+    font-size: 1rem;
+}
 
 /* =========================================
-   COURSE & TEAM CARDS (Home & Teams Page)
-   ========================================= */
-.course-section { margin-bottom: 50px; }
-.course-title { font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
-
-.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
-.team-card { background: white; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid var(--border); overflow: hidden; }
-.team-header { background: var(--primary); color: white; padding: 15px 20px; }
-.team-header h4 { font-size: 1.1rem; margin-bottom: 5px; }
-.team-header .project-title { font-size: 0.85rem; color: var(--accent); font-weight: 600; text-transform: uppercase; }
-
-.participant-table { width: 100%; border-collapse: collapse; }
-.participant-table th { background: #F8FAFC; font-size: 0.75rem; text-transform: uppercase; color: #666; padding: 10px 15px; text-align: left; border-bottom: 1px solid var(--border); }
-.participant-table td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-.role-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
-.role-leader { background: #FEF3C7; color: #92400E; }
-.role-member { background: #E0E7FF; color: #3730A3; }
-
-/* =========================================
-   PROJECTS PAGE (Image + Details)
+   PROJECTS PAGE GRID
    ========================================= */
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
 .project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border); }
 .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
-.project-image { width: 100%; height: 200px; background: #e2e8f0; object-fit: cover; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: bold; }
 .project-info { padding: 20px; }
 .project-info h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
 .project-info .team-name { color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; }
 .project-info .course-name { color: #666; font-size: 0.85rem; }
 
 /* =========================================
-   ALBUM PAGE
+   HALL OF FAME CARDS
    ========================================= */
-.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
-.album-item { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; transition: 0.3s; }
-.album-item:hover { transform: scale(1.02); }
-.album-item img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.result-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+.result-card { background: white; width: 320px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; text-align: left; }
+.result-card .badge { position: absolute; top: 15px; right: 15px; padding: 8px 15px; border-radius: 20px; font-weight: 900; font-size: 0.8rem; color: white; z-index: 2; }
+.badge.champion { background: #F59E0B; }
+.badge.runnerup { background: #64748B; }
+.result-card .info { padding: 20px; }
+.result-card .info h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
+.result-card .info p { color: #555; font-size: 0.9rem; }
 
 /* =========================================
-   ABOUT PAGE
+   SKELETON LOADER
    ========================================= */
-.about-content { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 5px solid var(--accent); }
-.about-content h2 { color: var(--primary); margin-bottom: 20px; }
-.about-content p { margin-bottom: 15px; color: #444; line-height: 1.8; font-size: 1.05rem; }
+@keyframes pulse { 0% { background-color: #e2e8f0; } 50% { background-color: #cbd5e1; } 100% { background-color: #e2e8f0; } }
+.skeleton-project { background: white; border-radius: 16px; height: 350px; border: 1px solid var(--border); animation: pulse 1.5s infinite; }
 
 /* =========================================
-   FOOTER (Shared)
+   FOOTER
    ========================================= */
 footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px; border-top: 5px solid var(--accent); margin-top: auto; }
 footer h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
 footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 5px; }
-.footer-links { margin: 15px 0; display: flex; justify-content: center; gap: 20px; }
-
-@media (max-width: 768px) {
-    .hero h1 { font-size: 2.5rem; }
-    .hero-logos img { height: 50px; }
-    .navbar { flex-direction: column; gap: 15px; }
-    .dashboard { margin: -30px 15px 30px; }
-    .stat-box { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-    .stat-box:last-child { border-bottom: none; }
-    .team-grid, .project-grid { grid-template-columns: 1fr; }
-    .about-content { padding: 20px; }
-}
