@@ -6,10 +6,6 @@
     <title>Projects - MIU CSE Project Show</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        @keyframes pulse { 0% { background-color: #e2e8f0; } 50% { background-color: #cbd5e1; } 100% { background-color: #e2e8f0; } }
-        .skeleton-project { background: white; border-radius: 16px; height: 350px; border: 1px solid #E2E8F0; animation: pulse 1.5s infinite; }
-    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -41,20 +37,16 @@
     <script>
         // ⚠️ PUT YOUR GOOGLE SHEET ID HERE
         const SHEET_ID = "1BXVCdVzzC8xzpnMAz-Oeeo29Tp4ZqpvQhN_RlRyQDQk"; 
-        
-        // ⚠️ PUT YOUR EXACT TAB NAME HERE (Case sensitive)
+        // ⚠️ PUT YOUR EXACT TAB NAME HERE
         const SHEET_NAME = "MIU CSE Project Show-DB"; 
 
         function fetchProjectsData() {
             const container = document.getElementById('projects-container');
-            
-            // Google Visualization API URL
             const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}`;
 
             fetch(url)
                 .then(res => res.text())
                 .then(text => {
-                    // Extract JSON from Google's response
                     const start = text.indexOf("{");
                     const end = text.lastIndexOf("}");
                     if (start === -1 || end === -1) throw new Error("Invalid data format");
@@ -78,17 +70,24 @@
             let projectCount = 0;
 
             rows.forEach(row => {
-                // Adjust indexes based on your sheet
                 const teamName = getVal(row, 1);       // Column B
                 const courseName = getVal(row, 2);     // Column C
                 const projectTitle = getVal(row, 20);  // Column U
+                
+                // ⚠️ IMPORTANT: Change '32' to the column number of your new Image column
+                const projectImageUrl = getVal(row, 32); 
 
-                if (!teamName || !courseName) return; // Skip empty rows
+                if (!teamName || !courseName) return; 
+
+                // If there's an image URL, show it. Otherwise, show the grey placeholder.
+                const imageHTML = projectImageUrl 
+                    ? `<img src="${projectImageUrl}" class="project-image" alt="${projectTitle}">` 
+                    : `<div class="project-image">No Image Yet</div>`;
 
                 projectCount++;
                 container.innerHTML += `
                     <div class="project-card">
-                        <div class="project-image">No Image Yet</div>
+                        ${imageHTML}
                         <div class="project-info">
                             <div class="team-name">${teamName}</div>
                             <h3>${projectTitle || "Project Title Not Found"}</h3>
